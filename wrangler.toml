@@ -1,0 +1,16 @@
+# Cloudflare Pages + D1 Configuration
+# This file tells Cloudflare how to connect your Workers to D1 Database
+
+name = "selfishailab"
+compatibility_date = "2024-01-01"
+
+# D1 Database Binding
+# Replace "YOUR_DATABASE_ID" with your actual D1 database ID
+# Get it from: Cloudflare Dashboard > Workers & Pages > D1
+[[d1_databases]]
+binding = "DB"
+database_name = "selfishailab-db"
+database_id = "YOUR_DATABASE_ID"  # ⚠️ Replace this after creating D1 database
+
+# Note: For Cloudflare Pages, this configuration is managed in the dashboard
+# You don't need to deploy with Wrangler, just set the D1 binding in Pages settings

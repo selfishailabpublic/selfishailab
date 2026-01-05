@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>공지사항 - Selfish AI Lab</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        :root {
+            --primary: #DEE331;
+            --secondary: #F0ED5F;
+            --dark-bg: #0a0a0a;
+            --dark-bg-alt: #141414;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .dark-bg {
+            background-color: var(--dark-bg);
+        }
+        
+        .dark-bg-alt {
+            background-color: var(--dark-bg-alt);
+        }
+        
+        .dark-card {
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(222, 227, 49, 0.2);
+        }
+        
+        .announcement-content {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: #1a1a1a;
+            border-radius: 1rem;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-bg/80 backdrop-blur-md border-b border-white/5">
+        <div class="container mx-auto px-6">
+            <div class="flex items-center justify-between h-20">
+                <a href="/" class="flex items-center">
+                    <img src="assets/logo-new.png" alt="Selfish AI Lab" class="h-8 md:h-10 w-auto" style="mix-blend-mode: screen;">
+                </a>
+                <a href="/" class="text-gray-400 hover:text-primary transition">
+                    <i class="fas fa-home mr-2"></i>홈으로
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-16 dark-bg-alt">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6">
+                    <span class="gradient-text">공지사항</span>
+                </h1>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                    Selfish AI Lab의 최신 소식과 공지사항을 확인하세요
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Announcements List -->
+    <section class="py-16 dark-bg">
+        <div class="container mx-auto px-6">
+            <div id="announcementsList" class="max-w-4xl mx-auto space-y-6">
+                <!-- Announcements will be loaded here -->
+                <div class="text-center py-12">
+                    <i class="fas fa-spinner fa-spin text-4xl text-primary mb-4"></i>
+                    <p class="text-gray-400">공지사항을 불러오는 중...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Announcement Detail Modal -->
+    <div id="announcementModal" class="modal">
+        <div class="modal-content">
+            <div class="p-6 border-b border-gray-700 flex items-center justify-between">
+                <h2 class="text-2xl font-bold">공지사항</h2>
+                <button onclick="closeAnnouncementModal()" class="text-gray-400 hover:text-white text-2xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="modalBody" class="p-6">
+                <!-- Modal content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-12 dark-bg-alt border-t border-white/5">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-gray-400">© 2024 Selfish AI Lab. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/announcements.js"></script>
+</body>
+</html>

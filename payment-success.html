@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>결제 완료 - SELFISH AI LAB</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Pretendard Font -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+        }
+    </style>
+</head>
+<body style="background: #000000;">
+    
+    <div class="min-h-screen flex items-center justify-center px-6 py-12">
+        <div class="max-w-2xl w-full text-center">
+            
+            <!-- Success Icon -->
+            <div class="mb-8">
+                <div class="w-24 h-24 mx-auto rounded-full flex items-center justify-center" style="background: #D5E02B;">
+                    <i class="fas fa-check text-5xl" style="color: #000;"></i>
+                </div>
+            </div>
+            
+            <!-- Title -->
+            <h1 class="text-4xl md:text-5xl font-black text-white mb-6">
+                결제가 완료되었습니다!
+            </h1>
+            
+            <!-- Message -->
+            <p class="text-xl text-gray-300 mb-8 leading-relaxed">
+                상담 신청이 정상적으로 접수되었습니다.<br>
+                영업일 기준 1~2일 내로 담당자가 연락드리겠습니다.
+            </p>
+            
+            <!-- Order Info -->
+            <div class="p-8 rounded-2xl border-2 mb-8" style="background: #1a1a1a; border-color: #D5E02B;">
+                <h2 class="text-2xl font-black text-white mb-6">주문 정보</h2>
+                <div class="space-y-4 text-left">
+                    <div class="flex justify-between py-3 border-b border-gray-700">
+                        <span class="text-gray-400">주문번호</span>
+                        <span class="text-white font-bold" id="orderId">-</span>
+                    </div>
+                    <div class="flex justify-between py-3 border-b border-gray-700">
+                        <span class="text-gray-400">상품명</span>
+                        <span class="text-white font-bold" id="orderName">-</span>
+                    </div>
+                    <div class="flex justify-between py-3 border-b border-gray-700">
+                        <span class="text-gray-400">결제 금액</span>
+                        <span class="text-white font-bold" id="amount">-</span>
+                    </div>
+                    <div class="flex justify-between py-3">
+                        <span class="text-gray-400">결제 방법</span>
+                        <span class="text-white font-bold" id="paymentMethod">카드</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Notice -->
+            <div class="p-6 rounded-lg mb-8" style="background: rgba(213, 224, 43, 0.1); border: 1px solid rgba(213, 224, 43, 0.3);">
+                <p class="text-sm text-gray-300 leading-relaxed">
+                    <i class="fas fa-info-circle mr-2" style="color: #D5E02B;"></i>
+                    예약 확정 후 구글 캘린더 초대장이 발송됩니다.<br>
+                    스팸함도 확인해주세요.
+                </p>
+            </div>
+            
+            <!-- Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="consulting.html" class="px-8 py-4 rounded-full border-2 border-white text-white font-bold text-lg transition-all hover:bg-white hover:text-black">
+                    상담 페이지로
+                </a>
+                <a href="index.html" class="px-8 py-4 rounded-full font-bold text-lg transition-all" style="background: #D5E02B; color: #000;">
+                    홈으로 가기
+                </a>
+            </div>
+            
+        </div>
+    </div>
+    
+    <script>
+        // URL에서 파라미터 추출
+        const urlParams = new URLSearchParams(window.location.search);
+        const paymentKey = urlParams.get('paymentKey');
+        const orderId = urlParams.get('orderId');
+        const amount = urlParams.get('amount');
+        const packageType = urlParams.get('package');
+        
+        // 화면에 표시
+        if (orderId) {
+            document.getElementById('orderId').textContent = orderId;
+        }
+        
+        if (amount) {
+            document.getElementById('amount').textContent = parseInt(amount).toLocaleString() + '원';
+        }
+        
+        // 패키지 정보 표시
+        const packageNames = {
+            'free': 'SELFISH AI LAB - 사전 논의',
+            '30min': 'SELFISH AI LAB - 집중 상담 30분',
+            '60min': 'SELFISH AI LAB - 심층 상담 60분'
+        };
+        
+        if (packageType && packageNames[packageType]) {
+            document.getElementById('orderName').textContent = packageNames[packageType];
+        }
+        
+        // 결제 정보 저장 (Admin에서 확인 가능)
+        if (paymentKey && orderId && amount) {
+            const paymentData = {
+                id: 'payment_' + Date.now(),
+                paymentKey: paymentKey,
+                orderId: orderId,
+                amount: amount,
+                packageType: packageType,
+                packageName: packageNames[packageType] || '-',
+                created_at: Date.now(),
+                status: '결제완료'
+            };
+            
+            // localStorage에 저장
+            const payments = JSON.parse(localStorage.getItem('selfishailab_payments') || '[]');
+            payments.push(paymentData);
+            localStorage.setItem('selfishailab_payments', JSON.stringify(payments));
+            
+            // Google Apps Script로 전송
+            fetch('https://script.google.com/macros/s/AKfycbwh75Z4I_xHYh-kM-XaqBKPCCOpNzD7VOUo2ZsOwJLWNHJsmcE5uEuM5C8DrQ93QUj4/exec', {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(paymentData)
+            }).then(() => {
+                console.log('✅ Payment data saved:', paymentData);
+            }).catch(error => {
+                console.error('❌ Error saving payment:', error);
+            });
+            
+            // Update consulting status to '결제완료'
+            const consultings = JSON.parse(localStorage.getItem('selfishailab_consultings') || '[]');
+            const consultingIndex = consultings.findIndex(c => c.orderId === orderId);
+            
+            if (consultingIndex !== -1) {
+                consultings[consultingIndex].payment_status = '결제완료';
+                consultings[consultingIndex].status = '결제완료';
+                consultings[consultingIndex].paymentKey = paymentKey;
+                consultings[consultingIndex].paid_at = Date.now();
+                
+                localStorage.setItem('selfishailab_consultings', JSON.stringify(consultings));
+                console.log('✅ Consulting status updated to 결제완료');
+            }
+        }
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>결제 실패 - SELFISH AI LAB</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Pretendard Font -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+        }
+    </style>
+</head>
+<body style="background: #000000;">
+    
+    <div class="min-h-screen flex items-center justify-center px-6 py-12">
+        <div class="max-w-2xl w-full text-center">
+            
+            <!-- Error Icon -->
+            <div class="mb-8">
+                <div class="w-24 h-24 mx-auto rounded-full flex items-center justify-center" style="background: rgba(239, 68, 68, 0.2); border: 3px solid #ef4444;">
+                    <i class="fas fa-times text-5xl text-red-500"></i>
+                </div>
+            </div>
+            
+            <!-- Title -->
+            <h1 class="text-4xl md:text-5xl font-black text-white mb-6">
+                결제에 실패했습니다
+            </h1>
+            
+            <!-- Message -->
+            <p class="text-xl text-gray-300 mb-8 leading-relaxed">
+                결제 중 오류가 발생했습니다.<br>
+                다시 시도해주세요.
+            </p>
+            
+            <!-- Error Info -->
+            <div class="p-8 rounded-2xl border-2 mb-8" style="background: #1a1a1a; border-color: #ef4444;">
+                <h2 class="text-2xl font-black text-white mb-4">실패 사유</h2>
+                <p class="text-gray-400 mb-6" id="errorMessage">결제가 취소되었거나 오류가 발생했습니다.</p>
+                
+                <div class="text-sm text-gray-500 text-left space-y-2">
+                    <p><i class="fas fa-exclamation-circle mr-2"></i> 카드 한도를 확인해주세요</p>
+                    <p><i class="fas fa-exclamation-circle mr-2"></i> 카드 정보가 정확한지 확인해주세요</p>
+                    <p><i class="fas fa-exclamation-circle mr-2"></i> 인터넷 연결 상태를 확인해주세요</p>
+                </div>
+            </div>
+            
+            <!-- Notice -->
+            <div class="p-6 rounded-lg mb-8" style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3);">
+                <p class="text-sm text-gray-300 leading-relaxed">
+                    <i class="fas fa-phone mr-2 text-red-500"></i>
+                    문제가 계속되면 고객센터로 연락주세요.<br>
+                    <a href="index.html#contact" class="text-red-500 hover:underline">문의하기 →</a>
+                </p>
+            </div>
+            
+            <!-- Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="consulting.html" class="px-8 py-4 rounded-full font-bold text-lg transition-all" style="background: #D5E02B; color: #000;">
+                    다시 시도하기
+                </a>
+                <a href="index.html" class="px-8 py-4 rounded-full border-2 border-white text-white font-bold text-lg transition-all hover:bg-white hover:text-black">
+                    홈으로 가기
+                </a>
+            </div>
+            
+        </div>
+    </div>
+    
+    <script>
+        // URL에서 에러 메시지 추출
+        const urlParams = new URLSearchParams(window.location.search);
+        const code = urlParams.get('code');
+        const message = urlParams.get('message');
+        
+        // 에러 메시지 표시
+        if (message) {
+            document.getElementById('errorMessage').textContent = decodeURIComponent(message);
+        }
+        
+        // 에러 로그
+        console.error('Payment failed:', { code, message });
+        
+        // 실패 정보 저장
+        const failData = {
+            id: 'payment_fail_' + Date.now(),
+            code: code,
+            message: message,
+            created_at: Date.now()
+        };
+        
+        const paymentFails = JSON.parse(localStorage.getItem('selfishailab_payment_fails') || '[]');
+        paymentFails.push(failData);
+        localStorage.setItem('selfishailab_payment_fails', JSON.stringify(paymentFails));
+    </script>
+    
+</body>
+</html>

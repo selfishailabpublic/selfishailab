@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>블로그 - SELFISH AI LAB</title>
+    <meta name="description" content="SELFISH AI LAB 블로그 - AI와 마케팅의 새로운 인사이트">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="블로그 - SELFISH AI LAB">
+    <meta property="og:description" content="AI와 마케팅의 새로운 인사이트">
+    <meta property="og:image" content="https://www.genspark.ai/api/files/s/Kcu21cvr">
+    <meta property="og:url" content="https://selfishailab.com/blog.html">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Pretendard Font -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+        }
+        
+        body {
+            background: #0a0a0a;
+            color: #f5f5f5;
+        }
+        
+        .gradient-text {
+            color: #DEE331;
+        }
+        
+        .dark-bg {
+            background: #0a0a0a;
+        }
+        
+        .dark-bg-alt {
+            background: #141414;
+        }
+        
+        .dark-card {
+            background: #1a1a1a;
+        }
+        
+        .blog-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(222, 227, 49, 0.2);
+        }
+        
+        .category-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: rgba(222, 227, 49, 0.1);
+            color: #DEE331;
+        }
+        
+        .filter-btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 9999px;
+            border: 2px solid #333;
+            background: transparent;
+            color: #999;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .filter-btn:hover {
+            border-color: #DEE331;
+            color: #DEE331;
+        }
+        
+        .filter-btn.active {
+            background: #DEE331 !important;
+            border-color: #DEE331 !important;
+            color: #1a1a1a !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed w-full top-0 z-50" style="background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(10px);">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center">
+                    <img src="assets/logo-new.png" alt="SELFISH AI LAB" class="h-8 md:h-10 w-auto" style="mix-blend-mode: screen;">
+                </a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html#portfolio" class="text-gray-200 hover:text-primary transition">포트폴리오</a>
+                    <a href="blog.html" class="text-primary font-semibold">블로그</a>
+                    <a href="index.html#about" class="text-gray-200 hover:text-primary transition">소개</a>
+                    <a href="index.html#contact" class="text-gray-200 hover:text-primary transition">이벤트</a>
+                </div>
+                <button class="md:hidden" id="mobile-menu-btn">
+                    <i class="fas fa-bars text-2xl text-gray-200"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="hidden md:hidden border-t border-primary/20" id="mobile-menu" style="background-color: rgba(20, 20, 20, 0.95);">
+            <div class="container mx-auto px-6 py-4 space-y-3">
+                <a href="index.html#portfolio" class="block text-gray-200 hover:text-primary transition">포트폴리오</a>
+                <a href="blog.html" class="block text-primary font-semibold">블로그</a>
+                <a href="index.html#about" class="block text-gray-200 hover:text-primary transition">소개</a>
+                <a href="index.html#contact" class="block text-gray-200 hover:text-primary transition">이벤트</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-16 dark-bg">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl md:text-6xl font-bold mb-4">
+                    <span class="gradient-text">BLOG</span>
+                </h1>
+                <p class="text-gray-400 text-lg">AI와 마케팅의 새로운 인사이트를 공유합니다</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Filter -->
+    <section class="py-8 dark-bg-alt">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-wrap justify-center gap-4">
+                <button class="filter-btn active" data-category="all">전체</button>
+                <button class="filter-btn" data-category="마케팅">마케팅</button>
+                <button class="filter-btn" data-category="AI">AI</button>
+                <button class="filter-btn" data-category="트렌드">트렌드</button>
+                <button class="filter-btn" data-category="케이스스터디">케이스스터디</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Grid -->
+    <section class="py-16 dark-bg">
+        <div class="container mx-auto px-6">
+            <div id="blogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Loading State -->
+                <div class="col-span-full text-center py-12">
+                    <i class="fas fa-spinner fa-spin text-4xl text-primary mb-4"></i>
+                    <p class="text-gray-400">블로그 글을 불러오는 중...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="dark-bg border-t border-primary/20 text-gray-400 py-12">
+        <div class="container mx-auto px-6">
+            <div class="text-center">
+                <div class="text-xl font-bold text-white mb-4">SELFISH AI LAB</div>
+                <p class="text-sm">© 2024 SELFISH AI LAB. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        // Blog Data
+        let allBlogs = [];
+        let currentCategory = 'all';
+
+        // Load Blogs
+        async function loadBlogs() {
+            try {
+                const response = await fetch('tables/blog?sort=-published_at&limit=100');
+                const data = await response.json();
+                
+                if (data.data && data.data.length > 0) {
+                    allBlogs = data.data.filter(b => b.is_visible);
+                    renderBlogs();
+                } else {
+                    showEmptyState();
+                }
+            } catch (error) {
+                console.error('Failed to load blogs:', error);
+                showEmptyState();
+            }
+        }
+
+        // Render Blogs
+        function renderBlogs() {
+            const blogGrid = document.getElementById('blogGrid');
+            
+            let filteredBlogs = allBlogs;
+            if (currentCategory !== 'all') {
+                filteredBlogs = allBlogs.filter(b => b.category === currentCategory);
+            }
+
+            if (filteredBlogs.length === 0) {
+                blogGrid.innerHTML = `
+                    <div class="col-span-full text-center py-12">
+                        <i class="fas fa-inbox text-6xl text-gray-600 mb-4"></i>
+                        <p class="text-gray-400 text-lg">해당 카테고리에 글이 없습니다.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            blogGrid.innerHTML = filteredBlogs.map(blog => {
+                const date = new Date(blog.published_at);
+                const formattedDate = date.toLocaleDateString('ko-KR', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+
+                const thumbnail = blog.thumbnail_url || 'https://via.placeholder.com/600x400/1a1a1a/DEE331?text=SELFISH+AI+LAB';
+
+                return `
+                    <article class="dark-card rounded-2xl overflow-hidden border border-gray-800 blog-card cursor-pointer" onclick="viewBlog('${blog.id}')">
+                        <div class="aspect-video bg-gray-900 overflow-hidden">
+                            <img src="${thumbnail}" alt="${blog.title}" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="category-badge">${blog.category}</span>
+                                <span class="text-gray-500 text-sm">${formattedDate}</span>
+                            </div>
+                            <h2 class="text-xl font-bold mb-3 text-gray-100 line-clamp-2 hover:text-primary transition">
+                                ${blog.title}
+                            </h2>
+                            <p class="text-gray-400 text-sm line-clamp-3 mb-4">
+                                ${blog.excerpt || blog.content.substring(0, 150).replace(/<[^>]*>/g, '')}...
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-500 text-sm">
+                                    <i class="fas fa-user mr-1"></i>${blog.author || 'SELFISH AI LAB'}
+                                </span>
+                                <span class="text-gray-500 text-sm">
+                                    <i class="fas fa-eye mr-1"></i>${blog.views || 0}
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Show Empty State
+        function showEmptyState() {
+            const blogGrid = document.getElementById('blogGrid');
+            blogGrid.innerHTML = `
+                <div class="col-span-full text-center py-12">
+                    <i class="fas fa-pen-fancy text-6xl text-gray-600 mb-4"></i>
+                    <p class="text-gray-400 text-lg mb-2">아직 작성된 블로그가 없습니다.</p>
+                    <p class="text-gray-500 text-sm">곧 흥미로운 콘텐츠를 만나보실 수 있습니다!</p>
+                </div>
+            `;
+        }
+
+        // View Blog Detail
+        function viewBlog(blogId) {
+            window.location.href = `blog-detail.html?id=${blogId}`;
+        }
+
+        // Category Filter
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentCategory = this.getAttribute('data-category');
+                    renderBlogs();
+                });
+            });
+
+            loadBlogs();
+        });
+    </script>
+</body>
+</html>

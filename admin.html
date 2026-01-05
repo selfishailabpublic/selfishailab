@@ -1,0 +1,2537 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>관리자 페이지 - Selfish AI Lab</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Quill Editor -->
+    <link href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
+    <style>
+        * {
+            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+        }
+        
+        body {
+            background: #0a0a0a;
+            color: #f5f5f5;
+        }
+        
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .status-waiting {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+        }
+        
+        .status-progress {
+            background: rgba(33, 150, 243, 0.2);
+            color: #2196f3;
+        }
+        
+        .status-completed {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4caf50;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            background: #1a1a1a;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #DEE331;
+            white-space: nowrap;
+        }
+        
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #333;
+        }
+        
+        tr:hover {
+            background: #1a1a1a;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 9999;
+            overflow-y: auto;
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        
+        .modal-content {
+            background: #1a1a1a;
+            border-radius: 1rem;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        /* Login Screen */
+        #loginScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0a0a;
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        #loginScreen.hidden {
+            display: none;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#DEE331',
+                        secondary: '#c5ca28',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="p-6">
+    <!-- Login Screen -->
+    <div id="loginScreen">
+        <div class="bg-gray-900 border border-gray-800 rounded-2xl p-8 max-w-md w-full mx-4">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold mb-2" style="color: #DEE331;">관리자 페이지</h1>
+                <p class="text-gray-400">비밀번호를 입력하세요</p>
+            </div>
+            
+            <form id="loginForm" class="space-y-6">
+                <div>
+                    <input 
+                        type="password" 
+                        id="passwordInput" 
+                        placeholder="비밀번호" 
+                        class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 text-gray-100 focus:border-primary focus:outline-none text-center text-lg"
+                        autocomplete="off"
+                    >
+                </div>
+                
+                <button 
+                    type="submit" 
+                    class="w-full bg-primary text-gray-900 py-3 rounded-lg font-bold text-lg hover:bg-secondary transition"
+                >
+                    로그인
+                </button>
+                
+                <div id="loginError" class="hidden text-center text-red-400 text-sm">
+                    <i class="fas fa-exclamation-circle mr-1"></i>
+                    비밀번호가 올바르지 않습니다.
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div class="max-w-7xl mx-auto" id="mainContent" style="display: none;">
+        <!-- Header -->
+        <div class="mb-8 flex items-center justify-between">
+            <div>
+                <h1 class="text-4xl font-bold mb-2">
+                    <span style="color: #DEE331;">관리자 페이지</span>
+                </h1>
+                <p class="text-gray-400">문의 및 포트폴리오를 관리하세요</p>
+            </div>
+            
+            <!-- Tab Navigation -->
+            <div class="flex gap-2 flex-wrap">
+                <button onclick="switchTab('consultings')" id="tabConsultings" class="px-6 py-3 rounded-lg font-semibold transition bg-primary text-gray-900">
+                    <i class="fas fa-calendar-check mr-2"></i>상담 신청
+                </button>
+                <button onclick="switchTab('payments')" id="tabPayments" class="px-6 py-3 rounded-lg font-semibold transition bg-gray-800 text-gray-300 hover:bg-gray-700">
+                    <i class="fas fa-credit-card mr-2"></i>결제 내역
+                </button>
+                <button onclick="switchTab('inquiries')" id="tabInquiries" class="px-6 py-3 rounded-lg font-semibold transition bg-gray-800 text-gray-300 hover:bg-gray-700">
+                    <i class="fas fa-envelope mr-2"></i>문의 관리
+                </button>
+                <button onclick="switchTab('portfolio')" id="tabPortfolio" class="px-6 py-3 rounded-lg font-semibold transition bg-gray-800 text-gray-300 hover:bg-gray-700">
+                    <i class="fas fa-briefcase mr-2"></i>포트폴리오 관리
+                </button>
+                <button onclick="switchTab('announcements')" id="tabAnnouncements" class="px-6 py-3 rounded-lg font-semibold transition bg-gray-800 text-gray-300 hover:bg-gray-700">
+                    <i class="fas fa-bullhorn mr-2"></i>공지사항 관리
+                </button>
+                <button onclick="switchTab('instagram')" id="tabInstagram" class="px-6 py-3 rounded-lg font-semibold transition bg-gray-800 text-gray-300 hover:bg-gray-700">
+                    <i class="fab fa-instagram mr-2"></i>인스타그램 관리
+                </button>
+            </div>
+        </div>
+        
+        <!-- Consultings Section -->
+        <div id="consultingsSection">
+            <!-- Stats -->
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-gradient-to-br from-primary/20 to-yellow-600/20 border border-primary/30 rounded-xl p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-400 text-sm mb-1">총 상담 신청</p>
+                            <p class="text-3xl font-bold text-primary" id="totalConsultings">0</p>
+                        </div>
+                        <i class="fas fa-calendar-check text-4xl text-primary opacity-50"></i>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-blue-600/20 to-cyan-600/20 border border-blue-500/30 rounded-xl p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-400 text-sm mb-1">결제 완료</p>
+                            <p class="text-3xl font-bold text-blue-400" id="paidConsultings">0</p>
+                        </div>
+                        <i class="fas fa-check-circle text-4xl text-blue-400 opacity-50"></i>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-orange-600/20 to-red-600/20 border border-orange-500/30 rounded-xl p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-400 text-sm mb-1">결제 대기</p>
+                            <p class="text-3xl font-bold text-orange-400" id="pendingConsultings">0</p>
+                        </div>
+                        <i class="fas fa-clock text-4xl text-orange-400 opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Toolbar -->
+            <div class="mb-6 flex flex-wrap gap-4 items-center">
+                <button onclick="loadConsultings()" class="bg-primary text-gray-900 px-6 py-2 rounded-lg font-semibold hover:bg-secondary transition">
+                    <i class="fas fa-sync-alt mr-2"></i>새로고침
+                </button>
+                <button onclick="exportConsultings()" class="bg-green-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-green-700 transition">
+                    <i class="fas fa-file-excel mr-2"></i>CSV 다운로드
+                </button>
+            </div>
+            
+            <!-- Consultings Table -->
+            <div class="bg-gray-900 rounded-xl overflow-hidden border border-gray-800">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>신청일시</th>
+                                <th>성함</th>
+                                <th>연락처</th>
+                                <th>이메일</th>
+                                <th>패키지</th>
+                                <th>금액</th>
+                                <th>상담내용</th>
+                                <th>결제상태</th>
+                            </tr>
+                        </thead>
+                        <tbody id="consultingsTableBody">
+                            <tr>
+                                <td colspan="8" class="text-center py-8 text-gray-400">
+                                    <i class="fas fa-spinner fa-spin text-2xl mb-2"></i>
+                                    <p>상담 신청 내역을 불러오는 중...</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <!-- End Consultings Section -->
+        
+        <!-- Inquiries Section -->
+        <div id="inquiriesSection">
+        <!-- Stats -->
+        <div class="mb-8">
+            <div class="bg-gradient-to-br from-primary/20 to-yellow-600/20 border border-primary/30 rounded-xl p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-400 text-sm mb-1">총 신청 건수</p>
+                        <p class="text-3xl font-bold text-primary" id="totalCount">0</p>
+                    </div>
+                    <i class="fas fa-inbox text-4xl text-primary opacity-50"></i>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Toolbar -->
+        <div class="mb-6 flex flex-wrap gap-4 items-center">
+            <button onclick="loadInquiries()" class="bg-primary text-gray-900 px-6 py-2 rounded-lg font-semibold hover:bg-secondary transition">
+                <i class="fas fa-sync-alt mr-2"></i>
+                새로고침
+            </button>
+            
+            <button onclick="checkLocalStorage()" class="bg-blue-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-700 transition">
+                <i class="fas fa-database mr-2"></i>
+                localStorage 확인
+            </button>
+            
+            <div class="ml-auto text-gray-400 text-sm" id="lastUpdate"></div>
+        </div>
+        
+        <!-- Table -->
+        <div class="bg-gray-900 rounded-xl border border-gray-800 overflow-hidden">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>신청일시</th>
+                            <th>회사명</th>
+                            <th>담당자</th>
+                            <th>연락처</th>
+                            <th>이메일</th>
+                            <th>플랫폼</th>
+                            <th>상세보기</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inquiriesTable">
+                        <tr>
+                            <td colspan="8" class="text-center py-12 text-gray-400">
+                                <i class="fas fa-spinner fa-spin text-3xl mb-3"></i>
+                                <p>문의 내역을 불러오는 중...</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        </div>
+        <!-- End Inquiries Section -->
+        
+        <!-- Portfolio Section -->
+        <div id="portfolioSection" class="hidden">
+            <!-- Add Portfolio Button -->
+            <div class="mb-6 flex justify-between items-center">
+                <button onclick="openPortfolioModal()" class="bg-primary text-gray-900 px-6 py-3 rounded-lg font-semibold hover:bg-secondary transition inline-flex items-center gap-2">
+                    <i class="fas fa-plus"></i>
+                    포트폴리오 추가
+                </button>
+                <button onclick="loadPortfolios()" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition inline-flex items-center gap-2">
+                    <i class="fas fa-sync-alt"></i>
+                    새로고침
+                </button>
+            </div>
+            
+            <!-- Portfolio Grid -->
+            <div id="portfolioGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="col-span-full text-center py-12 text-gray-400">
+                    <i class="fas fa-spinner fa-spin text-3xl mb-3"></i>
+                    <p>포트폴리오를 불러오는 중...</p>
+                </div>
+            </div>
+        </div>
+        <!-- End Portfolio Section -->
+        
+        <!-- Payments Section -->
+        <div id="paymentsSection" class="hidden">
+            <!-- Stats -->
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-gradient-to-br from-green-600/20 to-emerald-600/20 border border-green-500/30 rounded-xl p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-400 text-sm mb-1">총 결제 건수</p>
+                            <p class="text-3xl font-bold text-green-400" id="totalPayments">0</p>
+                        </div>
+                        <i class="fas fa-check-circle text-4xl text-green-400 opacity-50"></i>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-blue-600/20 to-cyan-600/20 border border-blue-500/30 rounded-xl p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-400 text-sm mb-1">총 결제 금액</p>
+                            <p class="text-3xl font-bold text-blue-400" id="totalAmount">0원</p>
+                        </div>
+                        <i class="fas fa-won-sign text-4xl text-blue-400 opacity-50"></i>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-red-600/20 to-pink-600/20 border border-red-500/30 rounded-xl p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-400 text-sm mb-1">결제 실패</p>
+                            <p class="text-3xl font-bold text-red-400" id="totalFails">0</p>
+                        </div>
+                        <i class="fas fa-times-circle text-4xl text-red-400 opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Toolbar -->
+            <div class="mb-6 flex flex-wrap gap-4 items-center">
+                <button onclick="loadPayments()" class="bg-primary text-gray-900 px-6 py-2 rounded-lg font-semibold hover:bg-secondary transition">
+                    <i class="fas fa-sync-alt mr-2"></i>새로고침
+                </button>
+                <button onclick="exportPayments()" class="bg-green-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-green-700 transition">
+                    <i class="fas fa-file-excel mr-2"></i>CSV 다운로드
+                </button>
+            </div>
+            
+            <!-- Payments Table -->
+            <div class="bg-gray-900 rounded-xl overflow-hidden border border-gray-800">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>결제일시</th>
+                                <th>주문번호</th>
+                                <th>패키지</th>
+                                <th>금액</th>
+                                <th>결제키</th>
+                                <th>상태</th>
+                            </tr>
+                        </thead>
+                        <tbody id="paymentsTableBody">
+                            <tr>
+                                <td colspan="6" class="text-center py-8 text-gray-400">
+                                    <i class="fas fa-spinner fa-spin text-2xl mb-2"></i>
+                                    <p>결제 내역을 불러오는 중...</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <!-- End Payments Section -->
+        
+        <!-- Blog Section -->
+        
+        <!-- Announcements Section -->
+        <div id="announcementsSection" class="hidden">
+            <!-- Add Announcement Button -->
+            <div class="mb-6 flex justify-end">
+                <button onclick="openAnnouncementModal()" class="bg-primary text-gray-900 px-6 py-3 rounded-lg font-semibold hover:bg-secondary transition">
+                    <i class="fas fa-plus mr-2"></i>공지사항 추가
+                </button>
+            </div>
+            
+            <!-- Announcements List -->
+            <div class="space-y-4" id="announcementsList">
+                <div class="text-center py-12 text-gray-400">
+                    <i class="fas fa-spinner fa-spin text-3xl mb-3"></i>
+                    <p>공지사항을 불러오는 중...</p>
+                </div>
+            </div>
+        </div>
+        <!-- End Announcements Section -->
+    </div>
+    
+    <!-- Instagram Section -->
+    <div id="instagramSection" class="hidden">
+        <div class="flex items-center justify-between mb-8">
+            <h2 class="text-3xl font-bold">
+                <i class="fab fa-instagram mr-3 text-pink-500"></i>인스타그램 관리
+            </h2>
+            <button onclick="openInstagramModal()" class="bg-primary text-gray-900 px-6 py-3 rounded-lg font-semibold hover:bg-yellow-400 transition">
+                <i class="fas fa-plus mr-2"></i>인스타그램 포스트 추가
+            </button>
+        </div>
+        
+        <div class="bg-gray-800 rounded-lg p-6 mb-6">
+            <h3 class="text-xl font-semibold mb-3 text-primary">📌 사용 방법</h3>
+            <ol class="space-y-2 text-gray-300 text-sm">
+                <li><strong>1.</strong> 인스타그램에서 원하는 포스트 열기</li>
+                <li><strong>2.</strong> 우측 상단 점 3개 메뉴(⋯) → "임베드" 클릭</li>
+                <li><strong>3.</strong> "임베드 코드 복사" 클릭</li>
+                <li><strong>4.</strong> 아래 "인스타그램 포스트 추가" 버튼 클릭</li>
+                <li><strong>5.</strong> 복사한 임베드 코드 붙여넣기 후 저장</li>
+            </ol>
+            <p class="text-gray-400 text-sm mt-3">💡 최대 6개의 포스트를 추가할 수 있습니다 (데스크톱 3열 × 2행)</p>
+        </div>
+        
+        <!-- Instagram List -->
+        <div id="instagramList" class="space-y-4">
+            <div class="text-center py-12 text-gray-400">
+                <i class="fas fa-spinner fa-spin text-3xl mb-3"></i>
+                <p>인스타그램 포스트를 불러오는 중...</p>
+            </div>
+        </div>
+    </div>
+    <!-- End Instagram Section -->
+    
+    <!-- Announcement Modal -->
+    <div id="announcementModal" class="modal">
+        <div class="modal-content">
+            <div class="p-6 border-b border-gray-700 flex items-center justify-between">
+                <h2 class="text-2xl font-bold">공지사항 추가/수정</h2>
+                <button onclick="closeAnnouncementModal()" class="text-gray-400 hover:text-white text-2xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <form id="announcementForm" class="space-y-6">
+                    <input type="hidden" id="announcement_id" name="id">
+                    
+                    <div>
+                        <label class="block text-gray-300 font-semibold mb-2">
+                            제목 <span class="text-primary">*</span>
+                        </label>
+                        <input type="text" id="announcement_title" name="title" placeholder="공지사항 제목" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 text-gray-100 focus:border-primary focus:outline-none" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-300 font-semibold mb-2">
+                            내용 <span class="text-primary">*</span>
+                        </label>
+                        <textarea id="announcement_content" name="content" rows="8" placeholder="공지사항 내용을 입력하세요" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 text-gray-100 focus:border-primary focus:outline-none resize-none" required></textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-300 font-semibold mb-2">
+                            카테고리 <span class="text-primary">*</span>
+                        </label>
+                        <select id="announcement_category" name="category" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 text-gray-100 focus:border-primary focus:outline-none" required>
+                            <option value="공지">공지</option>
+                            <option value="이벤트">이벤트</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="checkbox" id="announcement_pinned" name="is_pinned" class="w-5 h-5 text-primary rounded focus:ring-primary">
+                            <span class="text-gray-300 font-semibold">상단 고정</span>
+                        </label>
+                    </div>
+                    
+                    <div class="flex gap-4 pt-4">
+                        <button type="submit" class="flex-1 bg-primary text-gray-900 py-3 rounded-lg font-semibold hover:bg-secondary transition">
+                            <i class="fas fa-save mr-2"></i>저장
+                        </button>
+                        <button type="button" onclick="closeAnnouncementModal()" class="flex-1 bg-gray-700 text-white py-3 rounded-lg font-semibold hover:bg-gray-600 transition">
+                            취소
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Instagram Modal -->
+    <div id="instagramModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="p-6 border-b border-gray-700 flex items-center justify-between">
+                <h2 class="text-2xl font-bold">
+                    <i class="fab fa-instagram mr-2 text-pink-500"></i>인스타그램 포스트 추가/수정
+                </h2>
+                <button onclick="closeInstagramModal()" class="text-gray-400 hover:text-white text-2xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="p-6 max-h-[80vh] overflow-y-auto">
+                <form id="instagramForm" class="space-y-6">
+                    <input type="hidden" id="instagram_id" name="id">
+                    
+                    <div>
+                        <label class="block text-gray-300 font-semibold mb-2">
+                            포스트 설명 (관리용) <span class="text-primary">*</span>
+                        </label>
+                        <input type="text" id="instagram_description" name="description" placeholder="예: AI 마케팅 팁 - 2024년 1월" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 text-gray-100 focus:border-primary focus:outline-none" required>
+                        <p class="text-gray-400 text-sm mt-2">💡 관리자가 쉽게 식별하기 위한 설명입니다 (웹사이트에 노출되지 않음)</p>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-300 font-semibold mb-2">
+                            인스타그램 포스트 URL <span class="text-primary">*</span>
+                        </label>
+                        <input type="url" id="instagram_url" name="url" placeholder="https://www.instagram.com/reel/DTHSM-CAcII/" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 text-gray-100 focus:border-primary focus:outline-none" required>
+                        <div class="mt-3 p-4 bg-gray-900 rounded-lg border border-gray-700">
+                            <p class="text-gray-300 font-semibold mb-2">📋 URL 복사하는 방법:</p>
+                            <ol class="text-gray-400 text-sm space-y-1">
+                                <li>1. 인스타그램에서 원하는 포스트 열기</li>
+                                <li>2. 우측 상단 점 3개 메뉴(⋯) → "링크 복사" 클릭</li>
+                                <li>3. 또는 브라우저 주소창의 URL 복사</li>
+                                <li>4. 위 입력란에 붙여넣기</li>
+                            </ol>
+                            <p class="text-gray-400 text-xs mt-3">
+                                💡 지원 형식: /p/, /reel/, /tv/ 등 모든 인스타그램 포스트 URL
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-300 font-semibold mb-2">
+                            표시 순서 <span class="text-primary">*</span>
+                        </label>
+                        <input type="number" id="instagram_order" name="order" value="0" min="0" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 text-gray-100 focus:border-primary focus:outline-none" required>
+                        <p class="text-gray-400 text-sm mt-2">💡 낮은 숫자가 먼저 표시됩니다 (0이 가장 위)</p>
+                    </div>
+                    
+                    <div class="flex items-center gap-3">
+                        <input type="checkbox" id="instagram_is_visible" name="is_visible" checked class="w-5 h-5 rounded bg-gray-800 border-gray-600 text-primary focus:ring-primary">
+                        <label for="instagram_is_visible" class="text-gray-300 font-semibold">
+                            웹사이트에 노출
+                        </label>
+                    </div>
+                    
+                    <div class="flex gap-4 pt-4">
+                        <button type="submit" class="flex-1 bg-primary text-gray-900 py-3 rounded-lg font-semibold hover:bg-yellow-400 transition">
+                            <i class="fas fa-save mr-2"></i>저장
+                        </button>
+                        <button type="button" onclick="closeInstagramModal()" class="flex-1 bg-gray-700 text-white py-3 rounded-lg font-semibold hover:bg-gray-600 transition">
+                            취소
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Portfolio Modal -->
+    <div id="portfolioModal" class="modal">
+        <div class="modal-content" style="max-width: 1200px;">
+            <div class="p-6 border-b border-gray-700 flex items-center justify-between">
+                <h2 class="text-2xl font-bold">포트폴리오 추가/수정</h2>
+                <button onclick="closePortfolioModal()" class="text-gray-400 hover:text-white text-2xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="p-6 max-h-[80vh] overflow-y-auto">
+                <form id="portfolioForm" class="space-y-6">
+                    <input type="hidden" id="portfolio_id" name="id">
+                    
+                    <!-- Basic Info -->
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-300 font-semibold mb-2">
+                                프로젝트 제목 <span class="text-primary">*</span>
+                            </label>
+                            <input type="text" id="portfolio_title" name="title" placeholder="바이럴 없이, 467만 조회 달성!" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 text-gray-100 focus:border-primary focus:outline-none" required>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-300 font-semibold mb-2">
+                                카테고리 <span class="text-primary">*</span>
+                            </label>
+                            <select id="portfolio_category" name="category" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 text-gray-100 focus:border-primary focus:outline-none" required>
+                                <option value="">카테고리 선택</option>
+                                <option value="애니메이션">애니메이션</option>
+                                <option value="3D">3D</option>
+                                <option value="실사 기반">실사 기반</option>
+                                <option value="상세페이지">상세페이지</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-300 font-semibold mb-2">
+                            짧은 설명 (목록에 표시) <span class="text-primary">*</span>
+                        </label>
+                        <textarea id="portfolio_description" name="description" rows="2" placeholder="2D 캐릭터 이미지 몇 장으로, 3D 캐릭터 애니메이션 영상 제작" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 text-gray-100 focus:border-primary focus:outline-none resize-none" required></textarea>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-gray-300 font-semibold mb-2">
+                                클라이언트명
+                            </label>
+                            <input type="text" id="portfolio_client" name="client" placeholder="삼성전자" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 text-gray-100 focus:border-primary focus:outline-none">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-300 font-semibold mb-2">
+                                프로젝트 날짜
+                            </label>
+                            <input type="text" id="portfolio_date" name="project_date" placeholder="2024년 12월" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 text-gray-100 focus:border-primary focus:outline-none">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-300 font-semibold mb-2">
+                            썸네일 이미지 <span class="text-primary">*</span>
+                        </label>
+                        <div class="space-y-3">
+                            <!-- 업로드 버튼 -->
+                            <div class="flex gap-3">
+                                <label class="flex-1 cursor-pointer">
+                                    <div class="w-full bg-gray-700 hover:bg-gray-600 border-2 border-dashed border-gray-500 rounded-lg px-4 py-8 text-center transition">
+                                        <i class="fas fa-upload text-3xl text-primary mb-2"></i>
+                                        <p class="text-gray-300 font-semibold">이미지 업로드</p>
+                                        <p class="text-gray-400 text-sm mt-1">클릭하여 파일 선택</p>
+                                    </div>
+                                    <input type="file" id="portfolio_thumbnail_file" accept="image/*" class="hidden" onchange="handleThumbnailUpload(event)">
+                                </label>
+                            </div>
+                            <!-- URL 직접 입력 옵션 -->
+                            <div class="text-center text-gray-500 text-sm">또는</div>
+                            <input type="url" id="portfolio_thumbnail" name="thumbnail_url" placeholder="https://example.com/image.jpg" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 text-gray-100 focus:border-primary focus:outline-none">
+                            <p class="text-gray-400 text-sm">목록과 상세 페이지 상단에 표시될 대표 이미지 (16:9 권장)</p>
+                            <!-- 미리보기 -->
+                            <div id="thumbnail_preview" class="hidden mt-3">
+                                <p class="text-gray-400 text-sm mb-2">미리보기:</p>
+                                <img id="thumbnail_preview_img" class="w-full max-w-md rounded-lg border border-gray-600" alt="썸네일 미리보기">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-300 font-semibold mb-2">
+                            태그 <span class="text-primary">*</span>
+                        </label>
+                        <input type="text" id="portfolio_tags" name="tags" placeholder="애니메이션, 제품홍보, 브랜딩" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 text-gray-100 focus:border-primary focus:outline-none" required>
+                        <p class="text-gray-400 text-sm mt-1">쉼표(,)로 구분하여 입력하세요</p>
+                    </div>
+                    
+                    <!-- Content Editor (Quill WYSIWYG) -->
+                    <div class="border-t border-gray-700 pt-6">
+                        <label class="block text-gray-300 font-semibold mb-3">
+                            상세 내용 <span class="text-primary">*</span>
+                        </label>
+                        <div id="quill-toolbar" class="bg-gray-800 border border-gray-600 rounded-t-lg" style="border-bottom: none;">
+                            <!-- Toolbar will be automatically generated by Quill -->
+                        </div>
+                        <div id="portfolio_content_editor" class="bg-white text-gray-900" style="min-height: 400px; border-radius: 0 0 0.5rem 0.5rem;"></div>
+                        <input type="hidden" id="portfolio_content" name="content">
+                        <p class="text-gray-400 text-sm mt-2">
+                            <i class="fas fa-info-circle mr-1"></i>
+                            <strong>이미지 삽입:</strong> 툴바의 이미지 아이콘 클릭 또는 드래그 앤 드롭 (권장 크기: 2MB 이하)<br>
+                            <i class="fas fa-video mr-1 mt-1 inline-block"></i>
+                            <strong>유튜브 영상:</strong> 툴바의 비디오 아이콘 클릭하여 URL 입력 또는 URL을 붙여넣기 (자동 변환)
+                        </p>
+                    </div>
+                    
+                    <!-- 이미지와 영상은 에디터 내에서 직접 삽입하므로 별도 섹션 제거 -->
+                    
+                    <!-- Settings -->
+                    <div class="border-t border-gray-700 pt-6 grid md:grid-cols-3 gap-6">
+                        <div>
+                            <label class="block text-gray-300 font-semibold mb-2">
+                                표시 순서
+                            </label>
+                            <input type="number" id="portfolio_order" name="order" value="0" min="0" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 text-gray-100 focus:border-primary focus:outline-none">
+                            <p class="text-gray-400 text-sm mt-1">숫자가 작을수록 먼저 표시</p>
+                        </div>
+                        
+                        <div>
+                            <label class="flex items-center gap-3 cursor-pointer mt-8">
+                                <input type="checkbox" id="portfolio_visible" name="is_visible" checked class="w-5 h-5 text-primary rounded focus:ring-primary">
+                                <span class="text-gray-300 font-semibold">웹사이트에 노출</span>
+                            </label>
+                        </div>
+                        
+                        <div>
+                            <label class="flex items-center gap-3 cursor-pointer mt-8">
+                                <input type="checkbox" id="portfolio_featured" name="is_featured" class="w-5 h-5 text-primary rounded focus:ring-primary">
+                                <span class="text-gray-300 font-semibold">추천 포트폴리오</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4 pt-4">
+                        <button type="submit" class="flex-1 bg-primary text-gray-900 py-3 rounded-lg font-semibold hover:bg-secondary transition">
+                            <i class="fas fa-save mr-2"></i>저장
+                        </button>
+                        <button type="button" onclick="closePortfolioModal()" class="flex-1 bg-gray-700 text-white py-3 rounded-lg font-semibold hover:bg-gray-600 transition">
+                            취소
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Detail Modal -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <div class="p-6 border-b border-gray-700 flex items-center justify-between">
+                <h2 class="text-2xl font-bold">문의 상세</h2>
+                <button onclick="closeDetailModal()" class="text-gray-400 hover:text-white text-2xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="detailContent" class="p-6">
+                <!-- Content will be loaded here -->
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Password Protection
+        const ADMIN_PASSWORD = 'vjsznftprwhk';
+        
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const password = document.getElementById('passwordInput').value;
+            
+            if (password === ADMIN_PASSWORD) {
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('mainContent').style.display = 'block';
+                document.getElementById('loginError').classList.add('hidden');
+                
+                // Load initial data - Show consultings tab by default
+                loadConsultings();
+            } else {
+                document.getElementById('loginError').classList.remove('hidden');
+                document.getElementById('passwordInput').value = '';
+                document.getElementById('passwordInput').focus();
+            }
+        });
+        
+        // Focus on password input
+        document.getElementById('passwordInput').focus();
+        
+        let allInquiries = [];
+        
+        // CSV parsing helper function
+        function parseCSVLine(line) {
+            const result = [];
+            let current = '';
+            let inQuotes = false;
+            
+            for (let i = 0; i < line.length; i++) {
+                const char = line[i];
+                
+                if (char === '"') {
+                    inQuotes = !inQuotes;
+                } else if (char === ',' && !inQuotes) {
+                    result.push(current.trim());
+                    current = '';
+                } else {
+                    current += char;
+                }
+            }
+            
+            result.push(current.trim());
+            return result;
+        }
+        
+        // Load inquiries
+        async function loadInquiries() {
+            console.log('🔄 Loading inquiries...');
+            
+            try {
+                // Try API first
+                // Load from Google Sheets (Contact 문의 탭)
+                const GOOGLE_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1oHN_c22IBW8ITFEVvJwBwGPZB2EOc4qSkM5Hf8Oq2KY/edit';
+                // gid=0은 첫 번째 시트를 의미합니다. 시트 이름이 "Contact 문의"인 탭의 gid를 사용하세요.
+                const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/1oHN_c22IBW8ITFEVvJwBwGPZB2EOc4qSkM5Hf8Oq2KY/export?format=csv&gid=0';
+                
+                console.log('📥 Loading from Google Sheets...');
+                const response = await fetch(SHEET_CSV_URL + '&t=' + Date.now());
+                const csvText = await response.text();
+                
+                // Parse CSV
+                const lines = csvText.split('\n');
+                allInquiries = [];
+                
+                // Skip header row (index 0)
+                for (let i = 1; i < lines.length; i++) {
+                    const line = lines[i].trim();
+                    if (!line) continue;
+                    
+                    // Split by comma (handling quoted fields)
+                    const values = parseCSVLine(line);
+                    
+                    if (values.length >= 12) {
+                        allInquiries.push({
+                            id: values[0],
+                            company: values[1],
+                            name: values[2],
+                            reason: values[3],
+                            conversion_type: values[4],
+                            current_conversion: values[5],
+                            platform: values[6],
+                            existing_url: values[7],
+                            schedule_confirmed: values[8],
+                            phone: values[9],
+                            email: values[10],
+                            created_at: values[11]
+                        });
+                    }
+                }
+                
+                console.log('✅ Loaded from Google Sheets:', allInquiries.length, 'inquiries');
+                updateStats();
+                renderTable();
+                
+                // Update last update time
+                const now = new Date();
+                document.getElementById('lastUpdate').textContent = `마지막 업데이트: ${now.toLocaleString('ko-KR')} (Google Sheets)`;
+            } catch (error) {
+                console.error('❌ Failed to load from Google Sheets:', error);
+                console.log('⚠️ Trying localStorage as fallback...');
+                
+                // Load from localStorage as fallback
+                const saved = localStorage.getItem('selfishailab_inquiries');
+                console.log('📦 localStorage raw data:', saved);
+                
+                if (saved) {
+                    try {
+                        allInquiries = JSON.parse(saved);
+                        console.log('✅ Loaded from localStorage:', allInquiries.length, 'inquiries');
+                        console.log('📋 First inquiry:', allInquiries[0]);
+                        updateStats();
+                        renderTable();
+                        
+                        // Update last update time
+                        const now = new Date();
+                        document.getElementById('lastUpdate').textContent = `마지막 업데이트: ${now.toLocaleString('ko-KR')} (localStorage - fallback)`;
+                    } catch (parseError) {
+                        console.error('❌ Failed to parse localStorage:', parseError);
+                        allInquiries = [];
+                        updateStats();
+                        renderTable();
+                    }
+                } else {
+                    console.log('⚠️ No data in localStorage');
+                    allInquiries = [];
+                    updateStats();
+                    renderTable();
+                }
+            }
+        }
+        
+        // Check localStorage manually
+        function checkLocalStorage() {
+            const saved = localStorage.getItem('selfishailab_inquiries');
+            console.log('=== localStorage 확인 ===');
+            console.log('Raw data:', saved);
+            
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    console.log('Parsed data:', parsed);
+                    console.log('Total items:', parsed.length);
+                    alert(`localStorage에 ${parsed.length}개의 신청이 저장되어 있습니다.\n\nF12 콘솔을 확인하세요.`);
+                } catch (e) {
+                    console.error('Parse error:', e);
+                    alert('localStorage 데이터 파싱 오류! F12 콘솔을 확인하세요.');
+                }
+            } else {
+                console.log('No data found');
+                alert('localStorage에 저장된 데이터가 없습니다.');
+            }
+        }
+        
+        // Update stats
+        function updateStats() {
+            const total = allInquiries.length;
+            document.getElementById('totalCount').textContent = total;
+        }
+        
+        // Render table
+        function renderTable() {
+            const tbody = document.getElementById('inquiriesTable');
+            
+            if (allInquiries.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="text-center py-12 text-gray-400">
+                            <i class="fas fa-inbox text-3xl mb-3"></i>
+                            <p>신청 내역이 없습니다.</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            tbody.innerHTML = allInquiries.map(inquiry => {
+                const date = new Date(inquiry.created_at);
+                const statusClass = inquiry.status === '대기' ? 'status-waiting' : 
+                                   inquiry.status === '진행중' ? 'status-progress' : 'status-completed';
+                
+                return `
+                    <tr>
+                        <td class="text-sm text-gray-400">${date.toLocaleString('ko-KR')}</td>
+                        <td class="font-semibold">${inquiry.company || '-'}</td>
+                        <td>${inquiry.name || '-'}</td>
+                        <td class="text-sm">${inquiry.phone || '-'}</td>
+                        <td class="text-sm text-gray-400">${inquiry.email || '-'}</td>
+                        <td class="text-sm">${inquiry.platform || '-'}</td>
+                        <td>
+                            <button onclick="showDetail('${inquiry.id}')" class="bg-primary text-gray-900 px-4 py-2 rounded-lg font-semibold hover:bg-secondary transition">
+                                <i class="fas fa-eye mr-1"></i> 상세보기
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+        
+        // Truncate text
+        function truncate(text, length) {
+            return text && text.length > length ? text.substring(0, length) + '...' : text;
+        }
+        
+        // Update status
+        // Show detail
+        function showDetail(id) {
+            const inquiry = allInquiries.find(i => i.id === id);
+            if (!inquiry) return;
+            
+            const date = new Date(inquiry.created_at);
+            
+            document.getElementById('detailContent').innerHTML = `
+                <div class="space-y-6">
+                    <div>
+                        <label class="text-gray-400 text-sm block mb-1">신청일시</label>
+                        <p class="text-lg font-bold text-primary">${date.toLocaleString('ko-KR')}</p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="text-gray-400 text-sm block mb-1">회사명(브랜드명)</label>
+                            <p class="text-lg font-semibold">${inquiry.company || '-'}</p>
+                        </div>
+                        
+                        <div>
+                            <label class="text-gray-400 text-sm block mb-1">담당자</label>
+                            <p class="text-lg">${inquiry.name || '-'}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="text-gray-400 text-sm block mb-1">연락처</label>
+                            <p class="text-lg">${inquiry.phone || '-'}</p>
+                        </div>
+                        
+                        <div>
+                            <label class="text-gray-400 text-sm block mb-1">이메일</label>
+                            <p class="text-lg">${inquiry.email || '-'}</p>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="text-gray-400 text-sm block mb-1">리뉴얼 이유</label>
+                        <div class="bg-gray-800 rounded-lg p-4 text-gray-300 whitespace-pre-wrap">${inquiry.reason || '-'}</div>
+                    </div>
+                    
+                    <div>
+                        <label class="text-gray-400 text-sm block mb-1">기대하는 전환</label>
+                        <p class="text-lg">${inquiry.conversion_type || '-'}</p>
+                    </div>
+                    
+                    <div>
+                        <label class="text-gray-400 text-sm block mb-1">현재 전환율</label>
+                        <p class="text-lg">${inquiry.current_conversion || '-'}</p>
+                    </div>
+                    
+                    <div>
+                        <label class="text-gray-400 text-sm block mb-1">게재 플랫폼</label>
+                        <p class="text-lg">${inquiry.platform || '-'}</p>
+                    </div>
+                    
+                    <div>
+                        <label class="text-gray-400 text-sm block mb-1">기존 상세페이지 URL</label>
+                        <p class="text-lg break-all">${inquiry.existing_url || '-'}</p>
+                    </div>
+                    
+                    <div>
+                        <label class="text-gray-400 text-sm block mb-1">일정 확인</label>
+                        <p class="text-lg">${inquiry.schedule_confirmed || '-'}</p>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('detailModal').classList.add('active');
+        }
+        
+        // Close detail modal
+        function closeDetailModal() {
+            document.getElementById('detailModal').classList.remove('active');
+        }
+        
+
+        
+        // Initial load
+        loadInquiries();
+        
+        // Auto refresh every 30 seconds
+        setInterval(loadInquiries, 30000);
+        
+        // ===== Portfolio Management =====
+        let allPortfolios = [];
+        let currentEditId = null;
+        
+        // Quill Editor Instance
+        let quillEditor = null;
+        
+        // Register custom YouTube blot
+        const BlockEmbed = Quill.import('blots/block/embed');
+        
+        class YouTubeBlot extends BlockEmbed {
+            static create(value) {
+                const node = super.create();
+                node.setAttribute('src', value);
+                node.setAttribute('frameborder', '0');
+                node.setAttribute('allowfullscreen', true);
+                node.setAttribute('width', '100%');
+                node.setAttribute('height', '400');
+                node.style.display = 'block';
+                node.style.margin = '1rem 0';
+                node.style.maxWidth = '100%';
+                return node;
+            }
+            
+            static value(node) {
+                return node.getAttribute('src');
+            }
+        }
+        
+        YouTubeBlot.blotName = 'youtube';
+        YouTubeBlot.tagName = 'iframe';
+        YouTubeBlot.className = 'ql-youtube';
+        
+        Quill.register(YouTubeBlot);
+        
+        // Initialize Quill Editor
+        function initQuillEditor() {
+            if (quillEditor) return; // Already initialized
+            
+            // Custom toolbar with image and youtube
+            const toolbarOptions = [
+                [{ 'header': [1, 2, 3, false] }],
+                ['bold', 'italic', 'underline', 'strike'],
+                [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+                [{ 'align': [] }],
+                [{ 'color': [] }, { 'background': [] }],
+                ['link', 'image', 'video'],
+                ['blockquote', 'code-block'],
+                ['clean']
+            ];
+            
+            quillEditor = new Quill('#portfolio_content_editor', {
+                theme: 'snow',
+                modules: {
+                    toolbar: {
+                        container: toolbarOptions,
+                        handlers: {
+                            image: imageHandler,
+                            video: youtubeHandler
+                        }
+                    }
+                },
+                placeholder: '프로젝트에 대해 자유롭게 작성하세요...\n\n▶ 이미지 삽입:\n  - 툴바의 이미지 아이콘 클릭\n  - 또는 이미지 파일을 드래그 앤 드롭\n\n▶ 유튜브 영상 삽입:\n  - 툴바의 비디오 아이콘 클릭\n  - 또는 유튜브 URL을 복사하여 붙여넣기'
+            });
+            
+            // Enable drag and drop for images
+            const editorElement = document.querySelector('#portfolio_content_editor');
+            editorElement.addEventListener('drop', handleImageDrop, false);
+            editorElement.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+            });
+            
+            // Auto-detect YouTube URLs when pasting
+            quillEditor.clipboard.addMatcher(Node.TEXT_NODE, (node, delta) => {
+                const text = node.data;
+                const youtubeRegex = /https?:\/\/(www\.)?(youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/g;
+                
+                let match;
+                const ops = [];
+                let lastIndex = 0;
+                
+                while ((match = youtubeRegex.exec(text)) !== null) {
+                    // Add text before the URL
+                    if (match.index > lastIndex) {
+                        ops.push({ insert: text.substring(lastIndex, match.index) });
+                    }
+                    
+                    // Add YouTube embed
+                    const videoId = match[3];
+                    ops.push({ insert: { youtube: `https://www.youtube.com/embed/${videoId}` } });
+                    ops.push({ insert: '\n' });
+                    
+                    lastIndex = match.index + match[0].length;
+                }
+                
+                // Add remaining text
+                if (lastIndex < text.length) {
+                    ops.push({ insert: text.substring(lastIndex) });
+                }
+                
+                if (ops.length > 0) {
+                    delta.ops = ops;
+                }
+                
+                return delta;
+            });
+        }
+        
+        // Image upload handler
+        function imageHandler() {
+            const input = document.createElement('input');
+            input.setAttribute('type', 'file');
+            input.setAttribute('accept', 'image/*');
+            input.click();
+            
+            input.onchange = async () => {
+                const file = input.files[0];
+                if (file) {
+                    // Check file size (max 2MB recommended)
+                    const maxSize = 2 * 1024 * 1024; // 2MB
+                    if (file.size > maxSize) {
+                        alert(`⚠️ 이미지 파일 크기가 너무 큽니다 (${(file.size / 1024 / 1024).toFixed(2)} MB).\n\n권장 크기: 2MB 이하\n\n이미지 압축 도구를 사용하거나 작은 이미지를 선택해주세요.`);
+                        return;
+                    }
+                    
+                    const base64 = await fileToBase64(file);
+                    const range = quillEditor.getSelection(true);
+                    quillEditor.insertEmbed(range.index, 'image', base64);
+                    quillEditor.setSelection(range.index + 1);
+                }
+            };
+        }
+        
+        // YouTube handler
+        function youtubeHandler() {
+            const url = prompt('유튜브 영상 URL을 입력하세요:\n\n지원 형식:\n- https://www.youtube.com/watch?v=xxx\n- https://youtu.be/xxx\n- https://www.youtube.com/shorts/xxx');
+            
+            if (url) {
+                // Extract video ID
+                const youtubeRegex = /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/;
+                const match = url.match(youtubeRegex);
+                
+                if (match) {
+                    const videoId = match[1];
+                    const embedUrl = `https://www.youtube.com/embed/${videoId}`;
+                    const range = quillEditor.getSelection(true);
+                    quillEditor.insertEmbed(range.index, 'youtube', embedUrl);
+                    quillEditor.setSelection(range.index + 1);
+                    quillEditor.insertText(range.index + 1, '\n');
+                } else {
+                    alert('❌ 올바른 유튜브 URL이 아닙니다.\n\n지원 형식:\n- https://www.youtube.com/watch?v=xxx\n- https://youtu.be/xxx\n- https://www.youtube.com/shorts/xxx');
+                }
+            }
+        }
+        
+        // Handle image drop
+        async function handleImageDrop(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            const files = e.dataTransfer.files;
+            if (files && files.length > 0) {
+                const maxSize = 2 * 1024 * 1024; // 2MB
+                
+                for (let i = 0; i < files.length; i++) {
+                    const file = files[i];
+                    if (file.type.startsWith('image/')) {
+                        // Check file size
+                        if (file.size > maxSize) {
+                            alert(`⚠️ "${file.name}" 파일 크기가 너무 큽니다 (${(file.size / 1024 / 1024).toFixed(2)} MB).\n\n권장 크기: 2MB 이하\n\n이미지 압축 후 다시 시도해주세요.`);
+                            continue;
+                        }
+                        
+                        const base64 = await fileToBase64(file);
+                        const range = quillEditor.getSelection(true) || { index: quillEditor.getLength() };
+                        quillEditor.insertEmbed(range.index, 'image', base64);
+                        quillEditor.setSelection(range.index + 1);
+                    }
+                }
+            }
+        }
+        
+        // Convert file to base64
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+        
+        // Handle thumbnail upload
+        async function handleThumbnailUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                // Check file size (max 1MB for thumbnail)
+                const maxSize = 1 * 1024 * 1024; // 1MB
+                if (file.size > maxSize) {
+                    alert(`⚠️ 썸네일 이미지 크기가 너무 큽니다 (${(file.size / 1024 / 1024).toFixed(2)} MB).\n\n권장 크기: 1MB 이하\n\n이미지를 압축하거나 작은 이미지를 선택해주세요.`);
+                    return;
+                }
+                
+                const base64 = await fileToBase64(file);
+                document.getElementById('portfolio_thumbnail').value = base64;
+                
+                // Show preview
+                const preview = document.getElementById('thumbnail_preview');
+                const previewImg = document.getElementById('thumbnail_preview_img');
+                previewImg.src = base64;
+                preview.classList.remove('hidden');
+            }
+        }
+        
+        // Switch Tab
+        function switchTab(tab) {
+            // Hide all sections
+            document.getElementById('consultingsSection').classList.add('hidden');
+            document.getElementById('inquiriesSection').classList.add('hidden');
+            document.getElementById('paymentsSection').classList.add('hidden');
+            document.getElementById('portfolioSection').classList.add('hidden');
+            document.getElementById('announcementsSection').classList.add('hidden');
+            document.getElementById('instagramSection').classList.add('hidden');
+            
+            // Reset all tabs
+            document.getElementById('tabConsultings').classList.remove('bg-primary', 'text-gray-900');
+            document.getElementById('tabConsultings').classList.add('bg-gray-800', 'text-gray-300');
+            document.getElementById('tabInquiries').classList.remove('bg-primary', 'text-gray-900');
+            document.getElementById('tabInquiries').classList.add('bg-gray-800', 'text-gray-300');
+            document.getElementById('tabPayments').classList.remove('bg-primary', 'text-gray-900');
+            document.getElementById('tabPayments').classList.add('bg-gray-800', 'text-gray-300');
+            document.getElementById('tabPortfolio').classList.remove('bg-primary', 'text-gray-900');
+            document.getElementById('tabPortfolio').classList.add('bg-gray-800', 'text-gray-300');
+            document.getElementById('tabAnnouncements').classList.remove('bg-primary', 'text-gray-900');
+            document.getElementById('tabAnnouncements').classList.add('bg-gray-800', 'text-gray-300');
+            document.getElementById('tabInstagram').classList.remove('bg-primary', 'text-gray-900');
+            document.getElementById('tabInstagram').classList.add('bg-gray-800', 'text-gray-300');
+            
+            // Show selected section
+            if (tab === 'consultings') {
+                document.getElementById('consultingsSection').classList.remove('hidden');
+                document.getElementById('tabConsultings').classList.add('bg-primary', 'text-gray-900');
+                document.getElementById('tabConsultings').classList.remove('bg-gray-800', 'text-gray-300');
+                loadConsultings();
+            } else if (tab === 'inquiries') {
+                document.getElementById('inquiriesSection').classList.remove('hidden');
+                document.getElementById('tabInquiries').classList.add('bg-primary', 'text-gray-900');
+                document.getElementById('tabInquiries').classList.remove('bg-gray-800', 'text-gray-300');
+            } else if (tab === 'payments') {
+                document.getElementById('paymentsSection').classList.remove('hidden');
+                document.getElementById('tabPayments').classList.add('bg-primary', 'text-gray-900');
+                document.getElementById('tabPayments').classList.remove('bg-gray-800', 'text-gray-300');
+                loadPayments();
+            } else if (tab === 'portfolio') {
+                document.getElementById('portfolioSection').classList.remove('hidden');
+                document.getElementById('tabPortfolio').classList.add('bg-primary', 'text-gray-900');
+                document.getElementById('tabPortfolio').classList.remove('bg-gray-800', 'text-gray-300');
+                loadPortfolios();
+            } else if (tab === 'announcements') {
+                document.getElementById('announcementsSection').classList.remove('hidden');
+                document.getElementById('tabAnnouncements').classList.add('bg-primary', 'text-gray-900');
+                document.getElementById('tabAnnouncements').classList.remove('bg-gray-800', 'text-gray-300');
+                loadAnnouncementsAdmin();
+            } else if (tab === 'instagram') {
+                document.getElementById('instagramSection').classList.remove('hidden');
+                document.getElementById('tabInstagram').classList.add('bg-primary', 'text-gray-900');
+                document.getElementById('tabInstagram').classList.remove('bg-gray-800', 'text-gray-300');
+                loadInstagrams();
+            }
+        }
+        
+        // LocalStorage Helper Functions
+        function savePortfoliosToLocalStorage(portfolios) {
+            localStorage.setItem('selfishailab_portfolios', JSON.stringify(portfolios));
+        }
+        
+        function loadPortfoliosFromLocalStorage() {
+            const saved = localStorage.getItem('selfishailab_portfolios');
+            if (saved) {
+                return JSON.parse(saved);
+            }
+            // Return empty array if nothing saved
+            return [];
+        }
+        
+        // Load portfolios
+        async function loadPortfolios() {
+            try {
+                // Try API first
+                const response = await fetch('tables/portfolio?sort=order&limit=1000');
+                const data = await response.json();
+                
+                if (data.data && data.data.length > 0) {
+                    allPortfolios = data.data;
+                    renderPortfolioGrid();
+                    return;
+                }
+            } catch (error) {
+                console.log('API not available, loading from localStorage');
+            }
+            
+            // Load from localStorage as fallback
+            allPortfolios = loadPortfoliosFromLocalStorage();
+            renderPortfolioGrid();
+        }
+        
+        // Render portfolio grid
+        function renderPortfolioGrid() {
+            const grid = document.getElementById('portfolioGrid');
+            
+            if (allPortfolios.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 text-gray-400">
+                        <i class="fas fa-inbox text-3xl mb-3"></i>
+                        <p>등록된 포트폴리오가 없습니다.</p>
+                        <button onclick="openPortfolioModal()" class="mt-4 bg-primary text-gray-900 px-6 py-2 rounded-lg font-semibold hover:bg-secondary transition">
+                            첫 포트폴리오 추가하기
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            grid.innerHTML = allPortfolios.map(portfolio => {
+                const tags = portfolio.tags ? portfolio.tags.split(',').map(t => t.trim()) : [];
+                
+                return `
+                    <div class="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden hover:border-primary/40 transition">
+                        <div class="aspect-video bg-black relative">
+                            <img src="${portfolio.thumbnail_url || '/images/placeholder.jpg'}" alt="${portfolio.title}" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end justify-center pb-4">
+                                <i class="fas fa-eye text-white text-3xl opacity-70"></i>
+                            </div>
+                            ${portfolio.category ? `<div class="absolute top-2 left-2 bg-primary text-gray-900 px-3 py-1 rounded-full text-xs font-bold">${portfolio.category}</div>` : ''}
+                            ${!portfolio.is_visible ? '<div class="absolute top-2 right-2 bg-red-500 text-white px-3 py-1 rounded-full text-xs font-semibold">비공개</div>' : ''}
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-lg mb-2 text-gray-100">${portfolio.title}</h3>
+                            <p class="text-gray-400 text-sm mb-3 line-clamp-2">${portfolio.description}</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                ${tags.map(tag => `<span class="px-2 py-1 bg-primary/20 text-primary rounded-full text-xs font-semibold">${tag}</span>`).join('')}
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="openPortfolioModal('${portfolio.id}')" class="flex-1 bg-gray-700 text-white py-2 rounded-lg text-sm font-semibold hover:bg-gray-600 transition text-center">
+                                    <i class="fas fa-edit mr-1"></i>수정
+                                </button>
+                                <button onclick="deletePortfolio('${portfolio.id}')" class="flex-1 bg-red-500/20 text-red-400 py-2 rounded-lg text-sm font-semibold hover:bg-red-500/30 transition">
+                                    <i class="fas fa-trash mr-1"></i>삭제
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        // Open portfolio modal
+        function openPortfolioModal(id = null) {
+            currentEditId = id;
+            const form = document.getElementById('portfolioForm');
+            form.reset();
+            
+            // Initialize Quill Editor if not already
+            initQuillEditor();
+            
+            // Clear editor content
+            quillEditor.setContents([]);
+            
+            // Hide thumbnail preview
+            document.getElementById('thumbnail_preview').classList.add('hidden');
+            
+            if (id) {
+                const portfolio = allPortfolios.find(p => p.id === id);
+                if (portfolio) {
+                    document.getElementById('portfolio_id').value = portfolio.id;
+                    document.getElementById('portfolio_title').value = portfolio.title;
+                    document.getElementById('portfolio_description').value = portfolio.description;
+                    document.getElementById('portfolio_thumbnail').value = portfolio.thumbnail_url || '';
+                    document.getElementById('portfolio_category').value = portfolio.category || '';
+                    document.getElementById('portfolio_tags').value = portfolio.tags;
+                    document.getElementById('portfolio_client').value = portfolio.client || '';
+                    document.getElementById('portfolio_date').value = portfolio.project_date || '';
+                    document.getElementById('portfolio_order').value = portfolio.order || 0;
+                    document.getElementById('portfolio_visible').checked = portfolio.is_visible;
+                    document.getElementById('portfolio_featured').checked = portfolio.is_featured || false;
+                    
+                    // Load content into Quill
+                    if (portfolio.content) {
+                        quillEditor.clipboard.dangerouslyPasteHTML(portfolio.content);
+                    }
+                    
+                    // Show thumbnail preview if exists
+                    if (portfolio.thumbnail_url) {
+                        const preview = document.getElementById('thumbnail_preview');
+                        const previewImg = document.getElementById('thumbnail_preview_img');
+                        previewImg.src = portfolio.thumbnail_url;
+                        preview.classList.remove('hidden');
+                    }
+                }
+            } else {
+                document.getElementById('portfolio_order').value = allPortfolios.length;
+                document.getElementById('portfolio_visible').checked = true;
+            }
+            
+            document.getElementById('portfolioModal').classList.add('active');
+        }
+        
+        // Close portfolio modal
+        function closePortfolioModal() {
+            document.getElementById('portfolioModal').classList.remove('active');
+            currentEditId = null;
+        }
+        
+        // Edit portfolio
+        function editPortfolio(id) {
+            openPortfolioModal(id);
+        }
+        
+        // Delete portfolio
+        async function deletePortfolio(id) {
+            if (!confirm('정말 이 포트폴리오를 삭제하시겠습니까?')) return;
+            
+            try {
+                // Try API first
+                let apiSuccess = false;
+                
+                try {
+                    const response = await fetch(`tables/portfolio/${id}`, {
+                        method: 'DELETE'
+                    });
+                    if (response.ok) {
+                        apiSuccess = true;
+                    }
+                } catch (error) {
+                    console.log('API delete failed:', error);
+                }
+                
+                // Delete from localStorage
+                const portfolios = JSON.parse(localStorage.getItem('selfishailab_portfolios') || '[]');
+                const filtered = portfolios.filter(p => p.id !== id);
+                localStorage.setItem('selfishailab_portfolios', JSON.stringify(filtered));
+                
+                allPortfolios = allPortfolios.filter(p => p.id !== id);
+                renderPortfolioGrid();
+                
+                alert('✅ 삭제되었습니다!');
+            } catch (error) {
+                console.error('Failed to delete portfolio:', error);
+                alert('삭제에 실패했습니다.');
+            }
+        }
+        
+        // Portfolio form submission
+        document.getElementById('portfolioForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            console.log('📝 Form submitted');
+            
+            const formData = new FormData(e.target);
+            
+            // Get HTML content from Quill editor
+            if (!quillEditor) {
+                alert('❌ 에디터가 초기화되지 않았습니다. 페이지를 새로고침해주세요.');
+                return;
+            }
+            
+            const htmlContent = quillEditor.root.innerHTML;
+            console.log('📄 HTML Content length:', htmlContent.length);
+            console.log('📄 HTML Content preview (first 1000 chars):', htmlContent.substring(0, 1000));
+            
+            // Check if YouTube iframes are present
+            const youtubeCount = (htmlContent.match(/youtube\.com\/embed/g) || []).length;
+            const iframeCount = (htmlContent.match(/<iframe/g) || []).length;
+            console.log(`🎥 YouTube embeds detected: ${youtubeCount}, Total iframes: ${iframeCount}`);
+            
+            const data = {
+                title: formData.get('title'),
+                description: formData.get('description'),
+                thumbnail_url: document.getElementById('portfolio_thumbnail').value,
+                content: htmlContent,
+                images: [], // No longer used, images are embedded in content
+                youtube_embeds: [], // No longer used, videos are embedded in content
+                category: formData.get('category'),
+                tags: formData.get('tags'),
+                client: formData.get('client') || '',
+                project_date: formData.get('project_date') || '',
+                order: parseInt(formData.get('order')) || 0,
+                is_visible: document.getElementById('portfolio_visible').checked,
+                is_featured: document.getElementById('portfolio_featured').checked
+            };
+            
+            console.log('📦 Data to save:', {
+                title: data.title,
+                description: data.description,
+                category: data.category,
+                contentLength: data.content.length,
+                thumbnailLength: data.thumbnail_url.length
+            });
+            
+            // Validation
+            if (!data.title) {
+                alert('❌ 제목을 입력해주세요.');
+                return;
+            }
+            
+            if (!data.description) {
+                alert('❌ 짧은 설명을 입력해주세요.');
+                return;
+            }
+            
+            if (!data.thumbnail_url) {
+                alert('❌ 썸네일 이미지를 업로드하거나 URL을 입력해주세요.');
+                return;
+            }
+            
+            if (!data.category) {
+                alert('❌ 카테고리를 선택해주세요.');
+                return;
+            }
+            
+            if (!data.tags) {
+                alert('❌ 태그를 입력해주세요.');
+                return;
+            }
+            
+            // Check content size (Base64 images can be large)
+            const dataSize = JSON.stringify(data).length;
+            const dataSizeMB = (dataSize / 1024 / 1024).toFixed(2);
+            console.log(`📊 Total data size: ${dataSizeMB} MB`);
+            
+            if (dataSize > 10 * 1024 * 1024) { // 10MB limit
+                alert(`⚠️ 데이터 크기가 너무 큽니다 (${dataSizeMB} MB).\n\n이미지 파일 크기를 줄이거나 이미지 개수를 줄여주세요.\n\n권장: 이미지 파일당 500KB 이하`);
+                return;
+            }
+            
+            try {
+                // Try API first
+                let apiSuccess = false;
+                let errorMessage = '';
+                
+                if (currentEditId) {
+                    // Update
+                    try {
+                        console.log('🔄 Updating portfolio:', currentEditId);
+                        const response = await fetch(`tables/portfolio/${currentEditId}`, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(data)
+                        });
+                        
+                        console.log('Response status:', response.status);
+                        
+                        if (response.ok) {
+                            const result = await response.json();
+                            apiSuccess = true;
+                            console.log('✅ API update successful:', result);
+                            alert('✅ 저장되었습니다!');
+                        } else {
+                            const errorText = await response.text();
+                            errorMessage = `API 오류 (${response.status}): ${errorText}`;
+                            console.error('❌ API update failed:', errorMessage);
+                            console.error('Request data:', data);
+                        }
+                    } catch (error) {
+                        errorMessage = `네트워크 오류: ${error.message}`;
+                        console.error('❌ API update error:', error);
+                    }
+                } else {
+                    // Create
+                    try {
+                        console.log('➕ Creating new portfolio');
+                        const response = await fetch('tables/portfolio', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(data)
+                        });
+                        
+                        console.log('Response status:', response.status);
+                        
+                        if (response.ok) {
+                            const result = await response.json();
+                            apiSuccess = true;
+                            console.log('✅ API create successful:', result);
+                            alert('✅ 저장되었습니다!');
+                        } else {
+                            const errorText = await response.text();
+                            errorMessage = `API 오류 (${response.status}): ${errorText}`;
+                            console.error('❌ API create failed:', errorMessage);
+                            console.error('Request data:', data);
+                        }
+                    } catch (error) {
+                        errorMessage = `네트워크 오류: ${error.message}`;
+                        console.error('❌ API create error:', error);
+                    }
+                }
+                
+                // Save to localStorage as fallback
+                if (!apiSuccess) {
+                    console.log('💾 Saving to localStorage as fallback');
+                    console.warn('⚠️ API 저장 실패 원인:', errorMessage);
+                    
+                    try {
+                        const portfolios = JSON.parse(localStorage.getItem('selfishailab_portfolios') || '[]');
+                        
+                        if (currentEditId) {
+                            const index = portfolios.findIndex(p => p.id === currentEditId);
+                            if (index !== -1) {
+                                portfolios[index] = { ...portfolios[index], ...data };
+                            }
+                        } else {
+                            data.id = 'portfolio_' + Date.now();
+                            portfolios.push(data);
+                        }
+                        
+                        localStorage.setItem('selfishailab_portfolios', JSON.stringify(portfolios));
+                        console.log('✅ Saved to localStorage');
+                        alert(`⚠️ API 저장 실패\n\n${errorMessage}\n\nlocalStorage에는 백업 저장되었습니다.\n\n※ 이 데이터는 사이트에 노출되지 않습니다.\n※ API 문제 해결 후 다시 저장해주세요.`);
+                    } catch (localError) {
+                        console.error('❌ localStorage save error:', localError);
+                        throw new Error(`localStorage 저장 실패: ${localError.message}`);
+                    }
+                }
+                
+                closePortfolioModal();
+                loadPortfolios();
+            } catch (error) {
+                console.error('❌ Failed to save portfolio:', error);
+                alert(`❌ 저장에 실패했습니다.\n\n오류: ${error.message}\n\n브라우저 콘솔(F12)에서 자세한 오류를 확인하세요.`);
+            }
+        });
+        
+        // ===== Announcements Management =====
+        let allAnnouncements = [];
+        let currentAnnouncementEditId = null;
+        
+        // Static Announcements Data (fallback)
+        const STATIC_ANNOUNCEMENTS_ADMIN = [
+            {
+                id: "1",
+                title: "SELFISH AI LAB 공식 출범 안내",
+                content: "2026년 1월, SELFISH AI LAB이 공식적으로 출범합니다. 셀피쉬클럽 AI Hunters가 그동안 축적한 실전 노하우를 응집하여 정식 팀으로 새롭게 시작합니다.",
+                category: "공지",
+                is_pinned: true,
+                is_visible: true,
+                display_order: 1,
+                created_at: new Date().toISOString()
+            },
+            {
+                id: "2",
+                title: "상세페이지 무료 리뉴얼 이벤트",
+                content: "공식 출범을 기념하여 두 팀을 선정하여 상세페이지를 무료로 리뉴얼해드립니다. 자세한 내용은 메인 페이지의 공식 출범 이벤트 섹션을 확인해주세요.",
+                category: "이벤트",
+                is_pinned: true,
+                is_visible: true,
+                display_order: 2,
+                created_at: new Date().toISOString()
+            }
+        ];
+        
+        // Load announcements for admin
+        async function loadAnnouncementsAdmin() {
+            try {
+                // Try API first
+                const response = await fetch('tables/announcements?sort=-is_pinned,-created_at&limit=1000');
+                const data = await response.json();
+                
+                allAnnouncements = data.data || [];
+                renderAnnouncementsList();
+            } catch (error) {
+                console.log('API not available, loading from localStorage');
+                
+                // Load from localStorage
+                const saved = localStorage.getItem('selfishailab_announcements');
+                if (saved) {
+                    allAnnouncements = JSON.parse(saved);
+                    console.log('✅ Loaded announcements from localStorage:', allAnnouncements.length);
+                } else {
+                    // Use static data as fallback
+                    allAnnouncements = STATIC_ANNOUNCEMENTS_ADMIN;
+                    console.log('Using static announcements data');
+                }
+                
+                renderAnnouncementsList();
+            }
+        }
+        
+        // Render announcements list
+        function renderAnnouncementsList() {
+            const list = document.getElementById('announcementsList');
+            
+            if (allAnnouncements.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-12 text-gray-400">
+                        <i class="fas fa-inbox text-3xl mb-3"></i>
+                        <p>등록된 공지사항이 없습니다.</p>
+                        <button onclick="openAnnouncementModal()" class="mt-4 bg-primary text-gray-900 px-6 py-2 rounded-lg font-semibold hover:bg-secondary transition">
+                            첫 공지사항 추가하기
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            list.innerHTML = allAnnouncements.map(announcement => {
+                const date = new Date(announcement.created_at);
+                const categoryClass = announcement.category === '공지' ? 'bg-primary/20 text-primary' : 
+                                     announcement.category === '이벤트' ? 'bg-blue-500/20 text-blue-400' : 
+                                     'bg-gray-500/20 text-gray-400';
+                
+                return `
+                    <div class="bg-gray-900 border border-gray-800 rounded-xl p-6 hover:border-primary/40 transition">
+                        <div class="flex items-start gap-4">
+                            <div class="flex-1">
+                                <div class="flex items-center gap-3 mb-3">
+                                    ${announcement.is_pinned ? '<i class="fas fa-thumbtack text-primary"></i>' : ''}
+                                    <span class="px-3 py-1 ${categoryClass} rounded-full text-xs font-semibold">${announcement.category}</span>
+                                    ${!announcement.is_visible ? '<span class="px-3 py-1 bg-red-500/20 text-red-400 rounded-full text-xs font-semibold">비공개</span>' : ''}
+                                    <span class="text-gray-400 text-sm">${date.toLocaleDateString('ko-KR')}</span>
+                                </div>
+                                <h3 class="text-xl font-bold mb-2 text-gray-100">${announcement.title}</h3>
+                                <p class="text-gray-400 text-sm whitespace-pre-wrap line-clamp-3">${announcement.content}</p>
+                                <div class="mt-4 flex items-center gap-2 text-gray-500 text-xs">
+                                    <i class="fas fa-eye mr-1"></i>
+                                    <span>조회수: ${announcement.views || 0}</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <button onclick="editAnnouncement('${announcement.id}')" class="bg-gray-700 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gray-600 transition whitespace-nowrap">
+                                    <i class="fas fa-edit mr-1"></i>수정
+                                </button>
+                                <button onclick="toggleAnnouncementVisibility('${announcement.id}')" class="bg-gray-700 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-gray-600 transition whitespace-nowrap">
+                                    <i class="fas fa-eye${announcement.is_visible ? '-slash' : ''} mr-1"></i>${announcement.is_visible ? '숨김' : '표시'}
+                                </button>
+                                <button onclick="deleteAnnouncement('${announcement.id}')" class="bg-red-500/20 text-red-400 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-red-500/30 transition whitespace-nowrap">
+                                    <i class="fas fa-trash mr-1"></i>삭제
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        // Open announcement modal
+        function openAnnouncementModal(id = null) {
+            currentAnnouncementEditId = id;
+            const form = document.getElementById('announcementForm');
+            form.reset();
+            
+            if (id) {
+                const announcement = allAnnouncements.find(a => a.id === id);
+                if (announcement) {
+                    document.getElementById('announcement_id').value = announcement.id;
+                    document.getElementById('announcement_title').value = announcement.title;
+                    document.getElementById('announcement_content').value = announcement.content;
+                    document.getElementById('announcement_category').value = announcement.category;
+                    document.getElementById('announcement_pinned').checked = announcement.is_pinned;
+                }
+            }
+            
+            document.getElementById('announcementModal').classList.add('active');
+        }
+        
+        // Close announcement modal
+        function closeAnnouncementModal() {
+            document.getElementById('announcementModal').classList.remove('active');
+            currentAnnouncementEditId = null;
+        }
+        
+        // Edit announcement
+        function editAnnouncement(id) {
+            openAnnouncementModal(id);
+        }
+        
+        // Delete announcement
+        async function deleteAnnouncement(id) {
+            if (!confirm('정말 이 공지사항을 삭제하시겠습니까?')) return;
+            
+            try {
+                // Try API first
+                let apiSuccess = false;
+                
+                try {
+                    await fetch(`tables/announcements/${id}`, {
+                        method: 'DELETE'
+                    });
+                    apiSuccess = true;
+                    console.log('✅ API 삭제 성공');
+                } catch (error) {
+                    console.log('API not available, using localStorage');
+                }
+                
+                // ALWAYS clean up localStorage (whether API succeeded or not)
+                const announcements = JSON.parse(localStorage.getItem('selfishailab_announcements') || '[]');
+                const filtered = announcements.filter(a => a.id !== id);
+                localStorage.setItem('selfishailab_announcements', JSON.stringify(filtered));
+                console.log('✅ localStorage 정리 완료');
+                
+                allAnnouncements = allAnnouncements.filter(a => a.id !== id);
+                renderAnnouncementsList();
+                alert('✅ 삭제되었습니다!');
+            } catch (error) {
+                console.error('Failed to delete announcement:', error);
+                alert('삭제에 실패했습니다.');
+            }
+        }
+        
+        // Toggle announcement visibility
+        async function toggleAnnouncementVisibility(id) {
+            try {
+                const announcement = allAnnouncements.find(a => a.id === id);
+                if (!announcement) return;
+                
+                // Try API first
+                let apiSuccess = false;
+                
+                try {
+                    await fetch(`tables/announcements/${id}`, {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ is_visible: !announcement.is_visible })
+                    });
+                    apiSuccess = true;
+                } catch (error) {
+                    console.log('API not available, using localStorage');
+                }
+                
+                // Use localStorage if API failed
+                if (!apiSuccess) {
+                    const announcements = JSON.parse(localStorage.getItem('selfishailab_announcements') || '[]');
+                    const index = announcements.findIndex(a => a.id === id);
+                    if (index !== -1) {
+                        announcements[index].is_visible = !announcement.is_visible;
+                        localStorage.setItem('selfishailab_announcements', JSON.stringify(announcements));
+                    }
+                }
+                
+                announcement.is_visible = !announcement.is_visible;
+                renderAnnouncementsList();
+                alert('✅ 변경되었습니다!');
+            } catch (error) {
+                console.error('Failed to toggle visibility:', error);
+                alert('표시 상태 변경에 실패했습니다.');
+            }
+        }
+        
+        // Announcement form submission
+        document.getElementById('announcementForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const data = {
+                title: formData.get('title'),
+                content: formData.get('content'),
+                category: formData.get('category'),
+                is_pinned: document.getElementById('announcement_pinned').checked,
+                is_visible: true,
+                views: 0,
+                display_order: 0,
+                created_at: new Date().getTime()
+            };
+            
+            try {
+                // Try API first
+                let apiSuccess = false;
+                
+                try {
+                    let response;
+                    if (currentAnnouncementEditId) {
+                        // Update
+                        response = await fetch(`tables/announcements/${currentAnnouncementEditId}`, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(data)
+                        });
+                    } else {
+                        // Create
+                        response = await fetch('tables/announcements', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(data)
+                        });
+                    }
+                    
+                    if (response.ok) {
+                        apiSuccess = true;
+                    }
+                } catch (error) {
+                    console.log('API not available, using localStorage');
+                }
+                
+                // Use localStorage if API failed
+                if (!apiSuccess) {
+                    const announcements = JSON.parse(localStorage.getItem('selfishailab_announcements') || '[]');
+                    
+                    if (currentAnnouncementEditId) {
+                        // Update existing
+                        const index = announcements.findIndex(a => a.id === currentAnnouncementEditId);
+                        if (index !== -1) {
+                            announcements[index] = { ...announcements[index], ...data };
+                        }
+                    } else {
+                        // Create new
+                        data.id = 'ann_' + Date.now();
+                        announcements.push(data);
+                    }
+                    
+                    localStorage.setItem('selfishailab_announcements', JSON.stringify(announcements));
+                    console.log('✅ Saved to localStorage');
+                }
+                
+                alert('✅ 저장되었습니다!');
+                closeAnnouncementModal();
+                loadAnnouncementsAdmin();
+            } catch (error) {
+                console.error('Failed to save announcement:', error);
+                alert('저장에 실패했습니다.');
+            }
+        });
+        
+
+        // ========================================
+        // Consultings Management Functions
+        // ========================================
+        
+        function loadConsultings() {
+            const consultings = JSON.parse(localStorage.getItem('selfishailab_consultings') || '[]');
+            
+            // Update stats
+            document.getElementById('totalConsultings').textContent = consultings.length;
+            
+            const paidCount = consultings.filter(c => c.payment_status === '결제완료').length;
+            document.getElementById('paidConsultings').textContent = paidCount;
+            
+            const pendingCount = consultings.filter(c => c.payment_status === '결제대기').length;
+            document.getElementById('pendingConsultings').textContent = pendingCount;
+            
+            // Render consultings table
+            const tbody = document.getElementById('consultingsTableBody');
+            
+            if (consultings.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="text-center py-8 text-gray-400">
+                            <i class="fas fa-inbox text-3xl mb-2"></i>
+                            <p>상담 신청 내역이 없습니다.</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            // Sort by date (newest first)
+            consultings.sort((a, b) => b.created_at - a.created_at);
+            
+            tbody.innerHTML = consultings.map(consulting => {
+                const date = new Date(consulting.created_at);
+                const dateStr = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')} ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
+                
+                // Get package name
+                let packageName = '-';
+                let amount = '-';
+                
+                if (consulting.packageType === 'free') {
+                    packageName = '사전 논의';
+                    amount = '100원';
+                } else if (consulting.packageType === '30min') {
+                    packageName = '집중 상담 30분';
+                    amount = '300,000원';
+                } else if (consulting.packageType === '60min') {
+                    packageName = '심층 상담 60분';
+                    amount = '500,000원';
+                } else if (consulting.package) {
+                    packageName = consulting.package;
+                    amount = consulting.amount ? consulting.amount.toLocaleString() + '원' : '-';
+                }
+                
+                // Payment status badge
+                let statusBadge = '';
+                if (consulting.payment_status === '결제완료') {
+                    statusBadge = '<span class="status-badge status-completed"><i class="fas fa-check mr-1"></i>결제완료</span>';
+                } else if (consulting.payment_status === '결제대기') {
+                    statusBadge = '<span class="status-badge status-waiting"><i class="fas fa-clock mr-1"></i>결제대기</span>';
+                } else if (consulting.payment_status === '결제취소') {
+                    statusBadge = '<span class="status-badge status-cancelled"><i class="fas fa-times mr-1"></i>결제취소</span>';
+                } else {
+                    statusBadge = '<span class="status-badge status-waiting">' + (consulting.payment_status || '대기') + '</span>';
+                }
+                
+                return `
+                    <tr>
+                        <td class="text-sm">${dateStr}</td>
+                        <td class="font-semibold">${consulting.name || '-'}</td>
+                        <td class="text-sm">${consulting.phone || '-'}</td>
+                        <td class="text-sm">${consulting.email || '-'}</td>
+                        <td class="font-semibold">${packageName}</td>
+                        <td class="text-primary font-bold">${amount}</td>
+                        <td class="text-sm text-gray-400" style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${consulting.message || '-'}</td>
+                        <td>
+                            ${statusBadge}
+                            ${consulting.payment_status === '결제완료' ? `<button onclick="cancelPayment('${consulting.id}')" class="ml-2 px-3 py-1 bg-red-500/20 text-red-400 rounded text-xs font-semibold hover:bg-red-500/30 transition"><i class="fas fa-times mr-1"></i>취소</button>` : ''}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+        
+        function exportConsultings() {
+            const consultings = JSON.parse(localStorage.getItem('selfishailab_consultings') || '[]');
+            
+            if (consultings.length === 0) {
+                alert('내보낼 상담 신청 내역이 없습니다.');
+                return;
+            }
+            
+            // Sort by date (newest first)
+            consultings.sort((a, b) => b.created_at - a.created_at);
+            
+            // Create CSV content
+            let csv = '신청일시,성함,연락처,이메일,패키지,금액,상담내용,결제상태,주문번호\n';
+            
+            consultings.forEach(consulting => {
+                const date = new Date(consulting.created_at);
+                const dateStr = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')} ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
+                
+                let packageName = '-';
+                let amount = '-';
+                
+                if (consulting.packageType === 'free') {
+                    packageName = '사전 논의';
+                    amount = '100';
+                } else if (consulting.packageType === '30min') {
+                    packageName = '집중 상담 30분';
+                    amount = '300000';
+                } else if (consulting.packageType === '60min') {
+                    packageName = '심층 상담 60분';
+                    amount = '500000';
+                } else if (consulting.package) {
+                    packageName = consulting.package;
+                    amount = consulting.amount || '-';
+                }
+                
+                csv += `"${dateStr}","${consulting.name || '-'}","${consulting.phone || '-'}","${consulting.email || '-'}","${packageName}","${amount}","${(consulting.message || '-').replace(/"/g, '""')}","${consulting.payment_status || '-'}","${consulting.orderId || '-'}"\n`;
+            });
+            
+            // Download CSV file
+            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            
+            link.setAttribute('href', url);
+            link.setAttribute('download', `상담신청_${new Date().getTime()}.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            console.log('✅ CSV exported:', consultings.length, 'items');
+        }
+        
+        // ========================================
+        // Payments Management Functions
+        // ========================================
+        
+        function loadPayments() {
+            const payments = JSON.parse(localStorage.getItem('selfishailab_payments') || '[]');
+            const fails = JSON.parse(localStorage.getItem('selfishailab_payment_fails') || '[]');
+            
+            // Update stats
+            document.getElementById('totalPayments').textContent = payments.length;
+            
+            const totalAmount = payments.reduce((sum, p) => sum + parseInt(p.amount || 0), 0);
+            document.getElementById('totalAmount').textContent = totalAmount.toLocaleString() + '원';
+            
+            document.getElementById('totalFails').textContent = fails.length;
+            
+            // Render payments table
+            const tbody = document.getElementById('paymentsTableBody');
+            
+            if (payments.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="text-center py-8 text-gray-400">
+                            <i class="fas fa-inbox text-3xl mb-2"></i>
+                            <p>결제 내역이 없습니다.</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            // Sort by date (newest first)
+            payments.sort((a, b) => b.created_at - a.created_at);
+            
+            tbody.innerHTML = payments.map(payment => {
+                const date = new Date(payment.created_at);
+                const dateStr = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')} ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
+                
+                return `
+                    <tr>
+                        <td class="text-sm">${dateStr}</td>
+                        <td class="text-sm font-mono">${payment.orderId || '-'}</td>
+                        <td class="font-semibold">${payment.packageName || '-'}</td>
+                        <td class="text-lg font-bold text-primary">${parseInt(payment.amount || 0).toLocaleString()}원</td>
+                        <td class="text-xs font-mono text-gray-400">${(payment.paymentKey || '-').substring(0, 20)}...</td>
+                        <td>
+                            <span class="status-badge status-completed">
+                                <i class="fas fa-check mr-1"></i>${payment.status || '결제완료'}
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+        
+        function exportPayments() {
+            const payments = JSON.parse(localStorage.getItem('selfishailab_payments') || '[]');
+            
+            if (payments.length === 0) {
+                alert('내보낼 결제 내역이 없습니다.');
+                return;
+            }
+            
+            // CSV 헤더
+            let csv = '결제일시,주문번호,패키지명,금액,결제키,상태\n';
+            
+            // CSV 데이터
+            payments.forEach(payment => {
+                const date = new Date(payment.created_at);
+                const dateStr = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')} ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
+                
+                csv += `"${dateStr}","${payment.orderId || ''}","${payment.packageName || ''}","${payment.amount || ''}","${payment.paymentKey || ''}","${payment.status || '결제완료'}"\n`;
+            });
+            
+            // CSV 파일 다운로드
+            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            
+            link.setAttribute('href', url);
+            link.setAttribute('download', `결제내역_${new Date().getTime()}.csv`);
+            link.style.visibility = 'hidden';
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+        
+        // ==================== Instagram Management ====================
+        let allInstagrams = [];
+        let currentInstagramId = null;
+        
+        // Make functions globally accessible
+        window.openInstagramModal = openInstagramModal;
+        window.closeInstagramModal = closeInstagramModal;
+        window.editInstagram = editInstagram;
+        window.deleteInstagram = deleteInstagram;
+        window.toggleInstagramVisibility = toggleInstagramVisibility;
+        
+        // Load Instagrams
+        async function loadInstagrams() {
+            // Try API first
+            try {
+                const response = await fetch('tables/instagram?sort=order&limit=100');
+                if (response.ok) {
+                    const data = await response.json();
+                    
+                    if (data && data.data && data.data.length > 0) {
+                        allInstagrams = data.data;
+                        console.log('✅ Loaded from API:', allInstagrams.length, 'items');
+                        renderInstagramsList();
+                        return;
+                    }
+                }
+            } catch (error) {
+                console.warn('⚠️ API load failed:', error);
+            }
+            
+            // Fallback to localStorage
+            try {
+                const stored = localStorage.getItem('selfishailab_instagrams');
+                if (stored) {
+                    allInstagrams = JSON.parse(stored);
+                    console.log('✅ Loaded from localStorage:', allInstagrams.length, 'items');
+                } else {
+                    allInstagrams = [];
+                }
+            } catch (error) {
+                console.error('❌ localStorage load failed:', error);
+                allInstagrams = [];
+            }
+            
+            renderInstagramsList();
+        }
+        
+        // Render Instagrams List
+        function renderInstagramsList() {
+            const container = document.getElementById('instagramList');
+            
+            if (allInstagrams.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-gray-400">
+                        <i class="fab fa-instagram text-6xl mb-4 text-pink-500"></i>
+                        <p class="text-xl mb-2">등록된 인스타그램 포스트가 없습니다</p>
+                        <p class="text-sm">우측 상단 "인스타그램 포스트 추가" 버튼을 클릭하여 첫 포스트를 추가하세요</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = allInstagrams.map(instagram => `
+                <div class="bg-gray-800 border ${instagram.is_visible ? 'border-primary/30' : 'border-gray-700'} rounded-lg p-6">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-3 mb-2">
+                                <h3 class="text-xl font-bold text-white">${instagram.description || '(제목 없음)'}</h3>
+                                ${instagram.is_visible ? 
+                                    '<span class="px-3 py-1 bg-green-500/20 text-green-400 text-xs font-semibold rounded-full">노출중</span>' : 
+                                    '<span class="px-3 py-1 bg-gray-700 text-gray-400 text-xs font-semibold rounded-full">비공개</span>'
+                                }
+                            </div>
+                            <div class="flex items-center gap-4 text-sm text-gray-400">
+                                <span><i class="fas fa-sort mr-2"></i>순서: ${instagram.order}</span>
+                                <span><i class="fas fa-calendar mr-2"></i>${new Date(instagram.created_at).toLocaleDateString('ko-KR')}</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="editInstagram('${instagram.id}')" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button onclick="toggleInstagramVisibility('${instagram.id}')" class="px-4 py-2 ${instagram.is_visible ? 'bg-orange-600 hover:bg-orange-700' : 'bg-green-600 hover:bg-green-700'} text-white rounded-lg transition" title="${instagram.is_visible ? '비공개로 전환' : '공개로 전환'}">
+                                <i class="fas fa-eye${instagram.is_visible ? '-slash' : ''}"></i>
+                            </button>
+                            <button onclick="deleteInstagram('${instagram.id}')" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="bg-gray-900 border border-gray-700 rounded-lg p-4">
+                        <p class="text-gray-400 text-xs mb-2">📎 인스타그램 URL:</p>
+                        <p class="text-gray-300 text-sm break-all">${(() => {
+                            const urlMatch = instagram.embed_code.match(/data-instgrm-permalink="([^"]+)"/);
+                            return urlMatch ? urlMatch[1] : '(URL 없음)';
+                        })()}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Open Instagram Modal
+        function openInstagramModal() {
+            console.log('🔵 openInstagramModal called');
+            console.log('Current instagrams count:', allInstagrams.length);
+            
+            if (allInstagrams.length >= 6) {
+                alert('⚠️ 최대 6개의 포스트만 추가할 수 있습니다.');
+                return;
+            }
+            currentInstagramId = null;
+            
+            const form = document.getElementById('instagramForm');
+            const modal = document.getElementById('instagramModal');
+            
+            console.log('Form element:', form);
+            console.log('Modal element:', modal);
+            
+            if (form) form.reset();
+            document.getElementById('instagram_id').value = '';
+            document.getElementById('instagram_order').value = allInstagrams.length;
+            
+            if (modal) {
+                modal.classList.add('active');
+                console.log('✅ Modal opened');
+            } else {
+                console.error('❌ Modal element not found');
+            }
+        }
+        
+        // Close Instagram Modal
+        function closeInstagramModal() {
+            document.getElementById('instagramModal').classList.remove('active');
+        }
+        
+        // Instagram Form Submit
+        document.getElementById('instagramForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const instagramUrl = document.getElementById('instagram_url').value.trim();
+            
+            // URL에서 포스트 ID 추출
+            let postUrl = instagramUrl;
+            
+            // URL 정리 (쿼리 파라미터 제거)
+            if (postUrl.includes('?')) {
+                postUrl = postUrl.split('?')[0];
+            }
+            
+            // 마지막 슬래시 제거
+            if (postUrl.endsWith('/')) {
+                postUrl = postUrl.slice(0, -1);
+            }
+            
+            // 임베드 코드 생성
+            const embedCode = `<blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="${postUrl}/" data-instgrm-version="14" style="background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"></blockquote>`;
+            
+            const formData = {
+                description: document.getElementById('instagram_description').value,
+                embed_code: embedCode,
+                order: parseInt(document.getElementById('instagram_order').value),
+                is_visible: document.getElementById('instagram_is_visible').checked
+            };
+            
+            console.log('Instagram URL:', instagramUrl);
+            console.log('Generated embed code:', embedCode);
+            console.log('Form data:', formData);
+            
+            let saved = false;
+            
+            // Try API first
+            try {
+                const url = currentInstagramId ? `tables/instagram/${currentInstagramId}` : 'tables/instagram';
+                const method = currentInstagramId ? 'PUT' : 'POST';
+                
+                console.log(`📡 API Request: ${method} ${url}`);
+                
+                const response = await fetch(url, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+                
+                console.log(`📥 Response status: ${response.status}`);
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    console.log('✅ API Success:', result);
+                    saved = true;
+                } else {
+                    console.warn('⚠️ API failed, will use localStorage');
+                }
+            } catch (error) {
+                console.warn('⚠️ API error, will use localStorage:', error);
+            }
+            
+            // Save to localStorage as fallback
+            try {
+                const instagrams = JSON.parse(localStorage.getItem('selfishailab_instagrams') || '[]');
+                
+                if (currentInstagramId) {
+                    // Update existing
+                    const index = instagrams.findIndex(i => i.id === currentInstagramId);
+                    if (index !== -1) {
+                        instagrams[index] = { ...formData, id: currentInstagramId, updated_at: Date.now() };
+                    }
+                } else {
+                    // Create new
+                    const newInstagram = {
+                        ...formData,
+                        id: 'ig_' + Date.now(),
+                        created_at: Date.now(),
+                        updated_at: Date.now()
+                    };
+                    instagrams.push(newInstagram);
+                }
+                
+                localStorage.setItem('selfishailab_instagrams', JSON.stringify(instagrams));
+                console.log('✅ localStorage 저장 완료');
+                
+                alert('✅ 저장되었습니다!\n\n' + (saved ? 'API와 localStorage에 저장됨' : 'localStorage에 백업 저장됨\n※ 이 데이터는 사이트에 노출되지 않습니다.\n※ API 문제 해결 후 다시 저장하세요.'));
+                closeInstagramModal();
+                loadInstagrams();
+            } catch (error) {
+                console.error('❌ localStorage 저장 실패:', error);
+                alert('저장에 실패했습니다.');
+            }
+        });
+        
+        // Edit Instagram
+        function editInstagram(id) {
+            const instagram = allInstagrams.find(i => i.id === id);
+            if (!instagram) return;
+            
+            currentInstagramId = id;
+            document.getElementById('instagram_id').value = instagram.id;
+            document.getElementById('instagram_description').value = instagram.description;
+            
+            // embed_code에서 URL 추출
+            const urlMatch = instagram.embed_code.match(/data-instgrm-permalink="([^"]+)"/);
+            const url = urlMatch ? urlMatch[1].replace(/\/$/, '') : '';
+            document.getElementById('instagram_url').value = url;
+            
+            document.getElementById('instagram_order').value = instagram.order;
+            document.getElementById('instagram_is_visible').checked = instagram.is_visible;
+            
+            document.getElementById('instagramModal').classList.add('active');
+        }
+        
+        // Delete Instagram
+        async function deleteInstagram(id) {
+            if (!confirm('정말 이 인스타그램 포스트를 삭제하시겠습니까?')) return;
+            
+            // Try API first
+            try {
+                await fetch(`tables/instagram/${id}`, {
+                    method: 'DELETE'
+                });
+                console.log('✅ API delete success');
+            } catch (error) {
+                console.warn('⚠️ API delete failed:', error);
+            }
+            
+            // Update localStorage
+            try {
+                const instagrams = JSON.parse(localStorage.getItem('selfishailab_instagrams') || '[]');
+                const filtered = instagrams.filter(i => i.id !== id);
+                localStorage.setItem('selfishailab_instagrams', JSON.stringify(filtered));
+                console.log('✅ localStorage delete success');
+            } catch (error) {
+                console.error('❌ localStorage delete failed:', error);
+            }
+            
+            allInstagrams = allInstagrams.filter(i => i.id !== id);
+            renderInstagramsList();
+            alert('✅ 삭제되었습니다!');
+        }
+        
+        // Toggle Instagram Visibility
+        async function toggleInstagramVisibility(id) {
+            const instagram = allInstagrams.find(i => i.id === id);
+            if (!instagram) return;
+            
+            const newVisibility = !instagram.is_visible;
+            
+            // Try API first
+            try {
+                await fetch(`tables/instagram/${id}`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ is_visible: newVisibility })
+                });
+                console.log('✅ API toggle success');
+            } catch (error) {
+                console.warn('⚠️ API toggle failed:', error);
+            }
+            
+            // Update localStorage
+            try {
+                const instagrams = JSON.parse(localStorage.getItem('selfishailab_instagrams') || '[]');
+                const index = instagrams.findIndex(i => i.id === id);
+                if (index !== -1) {
+                    instagrams[index].is_visible = newVisibility;
+                    localStorage.setItem('selfishailab_instagrams', JSON.stringify(instagrams));
+                    console.log('✅ localStorage toggle success');
+                }
+            } catch (error) {
+                console.error('❌ localStorage toggle failed:', error);
+            }
+            
+            instagram.is_visible = newVisibility;
+            renderInstagramsList();
+        }
+        
+    </script>
+</body>
+</html>

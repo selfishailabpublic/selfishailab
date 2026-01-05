@@ -1,0 +1,1944 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>SELFISH AI LAB</title>
+    <meta name="description" content="SELFISH AI LAB">
+    
+    <!-- Open Graph / 카카오톡 공유 -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="SELFISH AI LAB">
+    <meta property="og:description" content="SELFISH AI LAB">
+    <meta property="og:image" content="https://www.genspark.ai/api/files/s/Kcu21cvr">
+    <meta property="og:url" content="https://selfishailab.com">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SELFISH AI LAB">
+    <meta name="twitter:description" content="SELFISH AI LAB">
+    <meta name="twitter:image" content="https://www.genspark.ai/api/files/s/Kcu21cvr">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Pretendard Font -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+        }
+        
+        /* Typography System */
+        /* Main Title: 48px(mobile) / 72px(desktop), Black(900) */
+        .main-title {
+            font-size: 3rem; /* 48px */
+            font-weight: 900;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+        
+        @media (min-width: 768px) {
+            .main-title {
+                font-size: 4.5rem; /* 72px */
+            }
+        }
+        
+        /* Section Title: 32px(mobile) / 48px(desktop), Bold(700) */
+        .section-title {
+            font-size: 2rem; /* 32px */
+            font-weight: 700;
+            line-height: 1.3;
+            letter-spacing: -0.01em;
+        }
+        
+        @media (min-width: 768px) {
+            .section-title {
+                font-size: 3rem; /* 48px */
+            }
+        }
+        
+        /* Sub Title: 20px(mobile) / 32px(desktop), Bold(700) */
+        .sub-title {
+            font-size: 1.25rem; /* 20px */
+            font-weight: 700;
+            line-height: 1.4;
+        }
+        
+        @media (min-width: 768px) {
+            .sub-title {
+                font-size: 2rem; /* 32px */
+            }
+        }
+        
+        /* Heading: 20px(mobile) / 24px(desktop), SemiBold(600) */
+        .heading {
+            font-size: 1.25rem; /* 20px */
+            font-weight: 600;
+            line-height: 1.5;
+        }
+        
+        @media (min-width: 768px) {
+            .heading {
+                font-size: 1.5rem; /* 24px */
+            }
+        }
+        
+        /* Body Large: 18px(mobile) / 20px(desktop), Medium(500) */
+        .body-large {
+            font-size: 1.125rem; /* 18px */
+            font-weight: 500;
+            line-height: 1.7;
+        }
+        
+        @media (min-width: 768px) {
+            .body-large {
+                font-size: 1.25rem; /* 20px */
+            }
+        }
+        
+        /* Body: 16px(mobile) / 18px(desktop), Regular(400) */
+        .body {
+            font-size: 1rem; /* 16px */
+            font-weight: 400;
+            line-height: 1.7;
+        }
+        
+        @media (min-width: 768px) {
+            .body {
+                font-size: 1.125rem; /* 18px */
+            }
+        }
+        
+        /* Body Small: 14px(mobile) / 16px(desktop), Regular(400) */
+        .body-small {
+            font-size: 0.875rem; /* 14px */
+            font-weight: 400;
+            line-height: 1.6;
+        }
+        
+        @media (min-width: 768px) {
+            .body-small {
+                font-size: 1rem; /* 16px */
+            }
+        }
+        
+        /* Caption: 12px(mobile) / 14px(desktop), Regular(400) */
+        .caption {
+            font-size: 0.75rem; /* 12px */
+            font-weight: 400;
+            line-height: 1.5;
+        }
+        
+        @media (min-width: 768px) {
+            .caption {
+                font-size: 0.875rem; /* 14px */
+            }
+        }
+        
+        .gradient-text {
+            color: #DEE331;
+        }
+        
+        .gradient-bg {
+            background: #DEE331;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Team Section Animations */
+        .team-image-wrapper {
+            opacity: 0;
+            animation: zoomInFade 1s ease-out forwards;
+        }
+        
+        @keyframes zoomInFade {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        .team-member-card {
+            opacity: 0;
+            animation: slideInUp 0.8s ease-out forwards;
+        }
+        
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .team-content-animate {
+            opacity: 0;
+            animation: fadeInText 0.6s ease-out forwards;
+        }
+        
+        @keyframes fadeInText {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* Add delay for staggered animation */
+        .team-member-card:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+        
+        .team-member-card:nth-child(1) .team-image-wrapper {
+            animation-delay: 0.4s;
+        }
+        
+        .team-member-card:nth-child(2) {
+            animation-delay: 0.6s;
+        }
+        
+        .team-member-card:nth-child(2) .team-image-wrapper {
+            animation-delay: 0.8s;
+        }
+        
+        .team-content-animate:nth-child(1) {
+            animation-delay: 0.5s;
+        }
+        
+        .team-content-animate:nth-child(2) {
+            animation-delay: 0.7s;
+        }
+        
+        .team-content-animate:nth-child(3) {
+            animation-delay: 0.9s;
+        }
+        
+        /* Coming Soon Animation */
+        .coming-soon-placeholder {
+            animation: fadeInScale 1s ease-out forwards;
+            opacity: 0;
+        }
+        
+        .team-member-card:nth-child(3) {
+            animation-delay: 1s;
+        }
+        
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        /* Team Title Animation */
+        .team-title-animate {
+            animation: fadeInDown 0.8s ease-out;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .team-underline {
+            animation: expandWidth 1s ease-out 0.5s forwards;
+            width: 0;
+        }
+        
+        @keyframes expandWidth {
+            from {
+                width: 0;
+            }
+            to {
+                width: 6rem;
+            }
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .section-padding {
+            padding: 100px 0;
+        }
+        
+        .hero-section {
+            min-height: 74.4vh;
+            display: flex;
+            align-items: center;
+            padding-bottom: 60px;
+        }
+        
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 60px 0;
+            }
+            
+            .hero-section {
+                min-height: 60vh;
+                padding-top: 180px;
+                padding-bottom: 80px;
+            }
+            
+            .hero-section .hero-content {
+                margin-top: 80px;
+            }
+        }
+        
+        /* Navigation - Force Transparent */
+        #navbar {
+            background: transparent !important;
+        }
+        
+        #navbar .container {
+            background: transparent !important;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -12px;
+            top: 8px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #DEE331;
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px rgba(222, 227, 49, 0.2);
+        }
+        
+        .line-clamp-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .announcement-content {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        .announcement-content p {
+            margin-bottom: 1rem;
+        }
+        
+        .announcement-content ul {
+            list-style: disc;
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .announcement-content strong {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        
+        .announcement-modal-content {
+            font-size: 1.125rem;
+            line-height: 1.75;
+        }
+        
+        .announcement-modal-content p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .announcement-modal-content ul {
+            list-style: disc;
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .announcement-modal-content li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .announcement-modal-content strong {
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+        
+        .hero-video-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+        
+        .hero-video-container video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+        
+        .hero-video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.75) 0%, rgba(26, 26, 26, 0.85) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            perspective: 1000px;
+        }
+        
+        /* Dark theme backgrounds */
+        .dark-bg {
+            background: #0a0a0a;
+        }
+        
+        .dark-bg-alt {
+            background: #1a1a1a;
+        }
+        
+        .dark-card {
+            background: #1a1a1a;
+            border-color: rgba(222, 227, 49, 0.2);
+        }
+        
+        /* Logo hover effect */
+        .logo-link img {
+            transition: filter 0.3s ease, transform 0.3s ease;
+        }
+        
+        .logo-link:hover img {
+            filter: brightness(1.3) sepia(1) saturate(8) hue-rotate(5deg);
+            transform: scale(1.05);
+        }
+        
+        /* Hero Main Title - Pretendard Black */
+        .hero-main-title {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            text-transform: uppercase;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            cursor: default;
+            transition: transform 0.1s ease-out;
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+        
+        .dark-card:hover {
+            border-color: rgba(222, 227, 49, 0.4);
+        }
+        
+        /* Contact Form Input Styles */
+        #contactForm input[type="text"],
+        #contactForm input[type="email"],
+        #contactForm input[type="tel"],
+        #contactForm input[type="url"],
+        #contactForm textarea {
+            color: #000000 !important;
+        }
+        
+        #contactForm input::placeholder,
+        #contactForm textarea::placeholder {
+            color: #999999 !important;
+        }
+        
+        /* Marquee Banner */
+        .marquee-container {
+            position: relative;
+            width: 100%;
+            white-space: nowrap;
+        }
+        
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 40s linear infinite;
+        }
+        
+        /* Floating Button */
+        .floating-contact-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 1000;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #DEE331 0%, #c5ca28 100%);
+            color: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(222, 227, 49, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.5rem;
+        }
+        
+        .floating-contact-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(222, 227, 49, 0.6);
+        }
+        
+        .floating-contact-btn:active {
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .floating-contact-btn {
+                bottom: 20px;
+                left: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.25rem;
+            }
+        }
+        
+        /* Video Modal */
+        .video-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .video-modal.active {
+            display: flex;
+        }
+        
+        .video-modal-content {
+            position: relative;
+            max-width: 95vw;
+            max-height: 95vh;
+            width: auto;
+            height: auto;
+        }
+        
+        .video-modal video {
+            max-width: 100%;
+            max-height: 95vh;
+            width: auto;
+            height: auto;
+        }
+        
+        /* Mobile: 2x bigger */
+        @media (max-width: 768px) {
+            .video-modal {
+                padding: 10px;
+            }
+            .video-modal-content {
+                max-width: 98vw;
+                max-height: 85vh;
+            }
+            .video-modal video,
+            .video-modal iframe {
+                max-height: 85vh !important;
+            }
+        }
+        
+        /* PC: 3x bigger */
+        @media (min-width: 769px) {
+            .video-modal-content {
+                max-width: 95vw;
+                max-height: 95vh;
+            }
+            .video-modal video,
+            .video-modal iframe {
+                max-height: 95vh !important;
+                width: 95vw !important;
+                max-width: 95vw !important;
+            }
+        }
+        
+        .video-modal-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 10px;
+            z-index: 10000;
+            transition: color 0.3s ease;
+        }
+        
+        .video-modal-close:hover {
+            color: #DEE331;
+        }
+        
+        .video-thumbnail {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            cursor: pointer;
+            background: #1a1a1a;
+        }
+        
+        /* Force 16:9 on all devices */
+        .video-thumbnail {
+            aspect-ratio: 16 / 9 !important;
+        }
+        
+        /* 썸네일 이미지를 컨테이너에 꽉 채움 (세로형 영상도 위아래 크롭) */
+        .video-thumbnail img,
+        .video-thumbnail video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover !important;
+            object-position: center !important;
+        }
+        
+        .youtube-thumbnail {
+            background: #1a1a1a;
+        }
+        
+        .marquee-text {
+            display: inline-block;
+        }
+        
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        
+        .marquee-container:hover .marquee-content {
+            animation-play-state: paused;
+        }
+        
+        /* Filter Buttons */
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            background: rgba(20, 20, 20, 0.6);
+            color: #9ca3af;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .filter-btn:hover {
+            border-color: #DEE331;
+            color: #DEE331;
+        }
+        
+        .filter-btn.active {
+            background: #DEE331 !important;
+            border-color: #DEE331 !important;
+            color: #1a1a1a !important;
+        }
+        
+        /* Team Photo Background */
+        .bg-team-photo {
+            background-image: 
+                linear-gradient(to bottom, rgba(10, 10, 10, 0.75), rgba(10, 10, 10, 0.80), rgba(10, 10, 10, 0.90)),
+                url('assets/team-photo.jpg');
+            background-size: cover;
+            background-position: center 35%;
+            background-repeat: no-repeat;
+            filter: grayscale(100%);
+        }
+    </style>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#DEE331',
+                        secondary: '#c5ca28',
+                        dark: '#1a1a1a',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="dark-bg text-gray-100">
+    
+    <!-- Navigation -->
+    <nav class="fixed w-full" id="navbar" style="top: 0; background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, 0.1); z-index: 1000;">
+        <div class="mx-auto px-6 py-4" style="max-width: 1280px;">
+            <div class="flex items-center justify-between">
+                <a href="/" class="flex items-center logo-link">
+                    <img src="assets/logo-new.png" alt="SELFISH AI LAB" class="h-8 md:h-10 w-auto" style="mix-blend-mode: screen;">
+                </a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#portfolio" class="text-white hover:text-primary transition font-medium">포트폴리오</a>
+                    <a href="#about" class="text-white hover:text-primary transition font-medium">소개</a>
+                    <a href="consulting.html" class="text-white hover:text-primary transition font-medium">상담하기</a>
+                    <a href="#contact" class="text-white hover:text-primary transition font-medium">이벤트</a>
+                </div>
+                <button class="md:hidden" id="mobile-menu-btn">
+                    <i class="fas fa-bars text-2xl text-white"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="hidden md:hidden border-t border-white/10" id="mobile-menu" style="background-color: rgba(10, 10, 10, 0.98); backdrop-filter: blur(10px);">
+            <div class="container mx-auto px-6 py-4 space-y-3">
+                <a href="#portfolio" class="block text-white hover:text-primary transition">포트폴리오</a>
+                <a href="#about" class="block text-white hover:text-primary transition">소개</a>
+                <a href="consulting.html" class="block text-white hover:text-primary transition">상담하기</a>
+                <a href="#contact" class="block text-white hover:text-primary transition">이벤트</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section - Minimalist Black & White Design -->
+    <section id="home" class="relative overflow-hidden" style="background: #0a0a0a; min-height: 100vh; display: flex; align-items: center; padding-top: 100px;">
+        
+        <!-- Background Video - Black & White -->
+        <div class="absolute inset-0 w-full h-full overflow-hidden" style="z-index: 0;">
+            <video autoplay muted loop playsinline class="w-full h-full object-cover" style="filter: grayscale(100%) contrast(1.1) brightness(0.7);">
+                <source src="assets/hero-video.mp4" type="video/mp4">
+            </video>
+            <!-- Dark Overlay -->
+            <div class="absolute inset-0 bg-black/60"></div>
+        </div>
+        
+        <!-- Content -->
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-6xl mx-auto text-center">
+                
+                <!-- Main Title - Ultra Bold -->
+                <h1 class="text-white font-black mb-8" style="font-family: 'Pretendard', sans-serif; font-size: clamp(4rem, 15vw, 12rem); line-height: 0.9; letter-spacing: -0.04em; font-weight: 900; font-style: italic;">
+                    We're <span style="color: #D5E02B;">open</span>
+                </h1>
+                
+                <!-- Subtitle -->
+                <p class="body-large text-gray-300 mb-12">
+                    2026년 1분기,<br class="md:hidden">
+                    SELFISH AI LAB 클라이언트사 모집이<br class="md:hidden">
+                    오픈되었습니다!
+                </p>
+                
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#contact" class="group relative px-10 py-5 border-3 text-center font-bold text-base md:text-lg transition-all duration-300 overflow-hidden" style="border: 3px solid #fff; background: #D5E02B; color: #000;">
+                        <span class="relative z-10">자세히 보기</span>
+                        <div class="absolute inset-0 bg-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                        <span class="absolute inset-0 flex items-center justify-center text-black opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-bold">자세히 보기</span>
+                    </a>
+                    <a href="#portfolio" class="px-10 py-5 border-3 text-center font-bold text-base md:text-lg bg-transparent hover:bg-white text-white hover:text-black transition-all duration-300" style="border: 3px solid #fff;">
+                        포트폴리오 보기
+                    </a>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Graphic Pattern - Bottom Right -->
+        <div class="absolute bottom-0 right-0 w-64 h-64 opacity-5" style="background: radial-gradient(circle, #fff 1px, transparent 1px); background-size: 20px 20px; z-index: 5;"></div>
+        
+    </section>
+    
+    
+    <!-- Top Rolling Banner -->
+    <a href="#contact" class="block w-full py-3 overflow-hidden cursor-pointer hover:opacity-90 transition" style="background-color: #0502FF; color: white;">
+        <div class="marquee-container">
+            <div class="marquee-content">
+                <span class="font-bold text-sm md:text-base px-16">📣 SELFISH AI LAB, 공식 출범!</span>
+                <span class="font-bold text-sm md:text-base px-16">📣 SELFISH AI LAB, 공식 출범!</span>
+                <span class="font-bold text-sm md:text-base px-16">📣 SELFISH AI LAB, 공식 출범!</span>
+                <span class="font-bold text-sm md:text-base px-16">📣 SELFISH AI LAB, 공식 출범!</span>
+                <span class="font-bold text-sm md:text-base px-16">📣 SELFISH AI LAB, 공식 출범!</span>
+                <span class="font-bold text-sm md:text-base px-16">📣 SELFISH AI LAB, 공식 출범!</span>
+            </div>
+        </div>
+    </a>
+    
+    <!-- Introduction Section - What We Do -->
+    <section class="relative overflow-hidden py-20 md:py-32" style="background: #1a1a1a;">
+        <div class="container mx-auto px-6">
+            
+            <!-- Section Title -->
+            <div class="max-w-4xl mx-auto text-center mb-16 md:mb-24">
+                <p class="sub-title text-white">
+                    AI로 전환을 만드는<br class="md:hidden"> 콘텐츠를 제작하고,<br>
+                    클라이언트사의 <span style="color: #D5E02B; font-weight: 700;">AX를 진단·컨설팅</span>해<br>
+                    성과를 재현할 수 있는<br class="md:hidden"> 구조를 만듭니다.
+                </p>
+            </div>
+            
+            <!-- Diagram -->
+            <div class="max-w-6xl mx-auto relative">
+                
+                <!-- Desktop Layout: 5 Circles around center in Pentagon -->
+                <div class="hidden md:block relative mx-auto" style="width: 900px; height: 900px;">
+                    
+                    <!-- Center Circle - Logo (Fixed at Center) -->
+                    <div class="absolute" style="top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 10;">
+                        <div class="w-[400px] h-[400px] rounded-full flex items-center justify-center" style="background: rgba(40, 40, 40, 0.95); border: 2px solid rgba(213, 224, 43, 0.3);">
+                            <img src="https://www.genspark.ai/api/files/s/q8Mf3pbB" alt="SELFISH AI LAB" class="w-64 h-auto" style="filter: brightness(0) invert(1);">
+                        </div>
+                    </div>
+                    
+                    <!-- Circle 1 - Top (0° = -90° from east, radius 300px from center) -->
+                    <div class="absolute" style="top: 50%; left: 50%; transform: translate(-50%, -50%) translateY(-300px); z-index: 5;">
+                        <div class="w-60 h-60 rounded-full flex items-center justify-center text-center" style="background: rgba(40, 40, 40, 0.95); border: 2px solid rgba(213, 224, 43, 0.3);">
+                            <div class="px-6">
+                                <p class="text-white text-lg font-bold leading-tight">
+                                    12년의<br>
+                                    마케팅 노하우
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Circle 2 - Top Right (72° = 18° from east, using cos(18°)≈285px, sin(18°)≈93px) -->
+                    <div class="absolute" style="top: 50%; left: 50%; transform: translate(-50%, -50%) translate(285px, -93px); z-index: 5;">
+                        <div class="w-60 h-60 rounded-full flex items-center justify-center text-center" style="background: rgba(40, 40, 40, 0.95); border: 2px solid rgba(213, 224, 43, 0.3);">
+                            <div class="px-6">
+                                <p class="text-white text-lg font-bold leading-tight">
+                                    전환을 만드는<br>
+                                    AI 콘텐츠 제작
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Circle 3 - Bottom Right (144° = 234° from east, using cos(234°)≈-176px, sin(234°)≈-244px) -->
+                    <div class="absolute" style="top: 50%; left: 50%; transform: translate(-50%, -50%) translate(176px, 244px); z-index: 5;">
+                        <div class="w-60 h-60 rounded-full flex items-center justify-center text-center" style="background: rgba(40, 40, 40, 0.95); border: 2px solid rgba(213, 224, 43, 0.3);">
+                            <div class="px-6">
+                                <p class="text-white text-lg font-bold leading-tight">
+                                    재현 가능한<br>
+                                    워크플로우 이식
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Circle 4 - Bottom Left (216° = 306° from east, using cos(306°)≈176px, sin(306°)≈-244px) -->
+                    <div class="absolute" style="top: 50%; left: 50%; transform: translate(-50%, -50%) translate(-176px, 244px); z-index: 5;">
+                        <div class="w-60 h-60 rounded-full flex items-center justify-center text-center" style="background: rgba(40, 40, 40, 0.95); border: 2px solid rgba(213, 224, 43, 0.3);">
+                            <div class="px-6">
+                                <p class="text-white text-lg font-bold leading-tight">
+                                    AX 마케팅 컨설팅<br>
+                                    국내 최다 이력 보유
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Circle 5 - Top Left (288° = 342° from east, using cos(342°)≈285px, sin(342°)≈93px) -->
+                    <div class="absolute" style="top: 50%; left: 50%; transform: translate(-50%, -50%) translate(-285px, -93px); z-index: 5;">
+                        <div class="w-60 h-60 rounded-full flex items-center justify-center text-center" style="background: rgba(40, 40, 40, 0.95); border: 2px solid rgba(213, 224, 43, 0.3);">
+                            <div class="px-6">
+                                <p class="text-white text-lg font-bold leading-tight">
+                                    국내 최대<br>
+                                    AI 마케팅<br>
+                                    커뮤니티 셀피쉬클럽 보유
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                <!-- Mobile Layout: Stacked -->
+                <div class="block md:hidden">
+                    
+                    <!-- Center Circle - Logo -->
+                    <div class="flex justify-center mb-12">
+                        <div class="w-72 h-72 rounded-full flex items-center justify-center" style="background: rgba(40, 40, 40, 0.95); border: 2px solid rgba(213, 224, 43, 0.3);">
+                            <img src="https://www.genspark.ai/api/files/s/q8Mf3pbB" alt="SELFISH AI LAB" class="w-40 h-auto" style="filter: brightness(0) invert(1);">
+                        </div>
+                    </div>
+                    
+                    <!-- Surrounding Circles -->
+                    <div class="space-y-6">
+                        
+                        <!-- Circle 1 -->
+                        <div class="flex justify-center">
+                            <div class="w-48 h-48 rounded-full flex items-center justify-center text-center" style="background: rgba(40, 40, 40, 0.95); border: 2px solid rgba(213, 224, 43, 0.3);">
+                                <div class="px-4">
+                                    <p class="text-white text-base font-bold leading-tight">
+                                        12년의<br>
+                                        마케팅 노하우
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Circle 2 -->
+                        <div class="flex justify-center">
+                            <div class="w-48 h-48 rounded-full flex items-center justify-center text-center" style="background: rgba(40, 40, 40, 0.95); border: 2px solid rgba(213, 224, 43, 0.3);">
+                                <div class="px-4">
+                                    <p class="text-white text-base font-bold leading-tight">
+                                        국내 최대<br>
+                                        AI 마케팅<br>
+                                        커뮤니티 셀피쉬클럽 보유
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Circle 3 -->
+                        <div class="flex justify-center">
+                            <div class="w-48 h-48 rounded-full flex items-center justify-center text-center" style="background: rgba(40, 40, 40, 0.95); border: 2px solid rgba(213, 224, 43, 0.3);">
+                                <div class="px-4">
+                                    <p class="text-white text-base font-bold leading-tight">
+                                        전환을 만드는<br>
+                                        AI 콘텐츠 제작
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Circle 4 -->
+                        <div class="flex justify-center">
+                            <div class="w-48 h-48 rounded-full flex items-center justify-center text-center" style="background: rgba(40, 40, 40, 0.95); border: 2px solid rgba(213, 224, 43, 0.3);">
+                                <div class="px-4">
+                                    <p class="text-white text-base font-bold leading-tight">
+                                        AX 마케팅 컨설팅<br>
+                                        국내 최다 이력 보유
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Circle 5 -->
+                        <div class="flex justify-center">
+                            <div class="w-48 h-48 rounded-full flex items-center justify-center text-center" style="background: rgba(40, 40, 40, 0.95); border: 2px solid rgba(213, 224, 43, 0.3);">
+                                <div class="px-4">
+                                    <p class="text-white text-base font-bold leading-tight">
+                                        재현 가능한<br>
+                                        워크플로우 이식
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    
+                </div>
+                
+            </div>
+            
+        </div>
+    </section>
+    
+    <!-- About + Team Section - Minimalist Flat Design -->
+    <section id="about" class="py-20 md:py-32" style="background: #1a1a1a;">
+        <div class="container mx-auto px-6">
+            
+            <!-- Section Title -->
+            <div class="text-center mb-20 md:mb-32 team-title-animate">
+                <h2 class="main-title mb-6" style="font-family: 'Pretendard', sans-serif; color: #ffffff;">
+                    이 모든 것이 가능한 이유
+                </h2>
+                <div class="w-24 h-1 mx-auto team-underline mb-8" style="background: #D5E02B;"></div>
+                
+                <!-- Description -->
+                <div class="max-w-3xl mx-auto">
+                    <p class="body text-gray-300">
+                        SELFISH AI LAB은 지난 12년간<br>
+                        서비스/커머스/교육 등<br class="md:hidden"> 다양한 시장에서<br>
+                        전환이 일어나는 구조를<br class="md:hidden"> 직접 실험하고 검증해 온 팀입니다.<br>
+                        <br>
+                        연구만 혹은 제작만 하는<br class="md:hidden"> 팀이 아니라<br>
+                        전환 마케팅 노하우와<br class="md:hidden"> AI의 시너지를 통해<br>
+                        새로운 마케팅 방정식을<br class="md:hidden"> 찾는 팀입니다.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Team Members Section - Color Divided -->
+            <div class="max-w-full mx-auto space-y-0">
+                
+                <!-- Team Member 1: 젬마 - Yellow Section -->
+                <div class="pt-16 md:pt-32 pb-16 md:pb-32 px-6 md:px-12 lg:px-20" style="background: #DEE331; width: 100%;">
+                    <div class="max-w-7xl mx-auto">
+                        <div class="flex flex-col lg:flex-row items-start gap-12 lg:gap-20 team-member-card">
+                            <!-- Name & Title (Mobile: First, Desktop: With Image) -->
+                            <div class="w-full lg:hidden team-content-animate">
+                                <h3 class="text-4xl md:text-5xl font-black mb-2" style="font-family: 'Pretendard', sans-serif; color: #000000; line-height: 1.2;">
+                                    젬마
+                                </h3>
+                                <p class="text-lg md:text-xl font-medium" style="color: #000000;">
+                                    AI 비즈니스 디렉터/AX 컨설턴트
+                                </p>
+                            </div>
+                            
+                            <!-- Content Section (Mobile: Second, Desktop: Right) -->
+                            <div class="flex-1 max-w-2xl lg:text-right order-1 lg:order-2 lg:pt-32">
+                                <!-- Key Highlight -->
+                                <div class="mb-10 team-content-animate" style="animation-delay: 0.1s;">
+                                    <p class="sub-title lg:text-right" style="color: #000000;">
+                                        소상공인 네이버, CJ, 카카오, 배민까지!<br>
+                                        지금 가장 핫한 유일무이 비즈니스 전문가
+                                    </p>
+                                </div>
+                                
+                                <!-- Details -->
+                                <div class="space-y-6 team-content-animate lg:text-right" style="color: #333333; animation-delay: 0.2s;">
+                                    <p class="body-small">
+                                        누적 20,000명 이상을 대상으로 AI/AX 실무 교육을 진행한 실습형 AI 워크숍 전문가로,<br>
+                                        다수 기업·기관에서 최고 평점 및 베스트 강사 선정
+                                    </p>
+                                    <p class="body-small">
+                                        클래스 101 프로모션 총괄, 브랜디 PO 등 약 12년간<br class="md:hidden"> 마케팅·데이터·그로스 전반을 경험하며,<br>
+                                        전환 중심의 마케팅 구조를 직접 설계·검증
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <!-- Left Column: Name, Title & Image (Mobile: Third, Desktop: Left) -->
+                            <div class="flex-shrink-0 flex flex-col order-2 lg:order-1" style="height: 100%;">
+                                <!-- Name & Title (Desktop Only) -->
+                                <div class="mb-8 team-content-animate hidden lg:block">
+                                    <h3 class="text-4xl md:text-5xl font-black mb-2" style="font-family: 'Pretendard', sans-serif; color: #000000; line-height: 1.2;">
+                                        젬마
+                                    </h3>
+                                    <p class="text-lg md:text-xl font-medium" style="color: #000000;">
+                                        AI 비즈니스 디렉터/AX 컨설턴트
+                                    </p>
+                                </div>
+                                
+                                <!-- Image Section - Natural Photo with Animation -->
+                                <div class="team-image-wrapper flex-grow flex items-end justify-center lg:justify-start lg:-mb-24">
+                                    <div class="relative flex justify-center lg:justify-start">
+                                        <img src="https://www.genspark.ai/api/files/s/mrJmlrw9" alt="젬마" class="w-72 h-auto md:w-96 object-cover object-bottom">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 2: 비비안 - Dark Section (#1a1a1a) -->
+                <div class="pt-16 md:pt-32 pb-16 md:pb-32 px-6 md:px-12 lg:px-20" style="background: #1a1a1a; width: 100%;">
+                    <div class="max-w-7xl mx-auto">
+                        <div class="flex flex-col lg:flex-row items-start gap-12 lg:gap-20 team-member-card">
+                            <!-- Name & Title (Mobile: First, Desktop: With Image) -->
+                            <div class="w-full lg:hidden team-content-animate">
+                                <h3 class="text-4xl md:text-5xl font-black mb-2" style="font-family: 'Pretendard', sans-serif; color: #ffffff; line-height: 1.2;">
+                                    비비안
+                                </h3>
+                                <p class="text-lg md:text-xl font-medium" style="color: #DEE331;">
+                                    AI 크리에이티브 디렉터 / AI 마케팅 PM
+                                </p>
+                            </div>
+                            
+                            <!-- Content Section (Mobile: Second, Desktop: Right) -->
+                            <div class="flex-1 max-w-2xl lg:text-right order-1 lg:order-2 lg:pt-32">
+                                <!-- Key Highlight -->
+                                <div class="mb-10 team-content-animate" style="animation-delay: 0.1s;">
+                                    <p class="sub-title lg:text-right" style="color: #ffffff;">
+                                        전환 콘텐츠 기획/제작 10년 이상<br>
+                                        비즈니스 임팩트를 만드는 크리에이티브 전문가
+                                    </p>
+                                </div>
+                                
+                                <!-- Details -->
+                                <div class="space-y-6 team-content-animate lg:text-right" style="color: #d1d5db; animation-delay: 0.2s;">
+                                    <p class="body-small">
+                                        커머스·플랫폼 등 다양한 스타트업 환경에서<br class="md:hidden"> 10년 이상 전환 중심 콘텐츠, 랜딩페이지,<br class="md:hidden"> 프로모션 UX를 기획·제작하며<br>
+                                        실제 매출 성과를 만들어 온 크리에이티브 디렉터
+                                    </p>
+                                    <p class="body-small">
+                                        TINTINSHOP, 클래스101, 윙블링 등<br class="md:hidden"> 콘텐츠 기획부터 데이터 분석, 퍼널 개선,<br class="md:hidden"> 조직·운영 구조화까지 직접 설계·운영
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <!-- Left Column: Name, Title & Image (Mobile: Third, Desktop: Left) -->
+                            <div class="flex-shrink-0 flex flex-col order-2 lg:order-1" style="height: 100%;">
+                                <!-- Name & Title (Desktop Only) -->
+                                <div class="mb-8 team-content-animate hidden lg:block">
+                                    <h3 class="text-4xl md:text-5xl font-black mb-2" style="font-family: 'Pretendard', sans-serif; color: #ffffff; line-height: 1.2;">
+                                        비비안
+                                    </h3>
+                                    <p class="text-lg md:text-xl font-medium" style="color: #DEE331;">
+                                        AI 크리에이티브 디렉터 / AI 마케팅 PM
+                                    </p>
+                                </div>
+                                
+                                <!-- Image Section - Natural Photo with Animation -->
+                                <div class="team-image-wrapper flex-grow flex items-end justify-center lg:justify-start lg:-mb-24">
+                                    <div class="relative flex justify-center lg:justify-start">
+                                        <img src="https://www.genspark.ai/api/files/s/tUjInIUL" alt="비비안" class="w-72 h-auto md:w-96 object-cover object-bottom">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 3: 릴리 - Yellow Section (#DEE331) -->
+                <div class="pt-16 md:pt-32 pb-16 md:pb-32 px-6 md:px-12 lg:px-20" style="background: #DEE331; width: 100%;">
+                    <div class="max-w-7xl mx-auto">
+                        <div class="flex flex-col lg:flex-row items-start gap-12 lg:gap-20 team-member-card">
+                            <!-- Name & Title (Mobile: First, Desktop: With Image) -->
+                            <div class="w-full lg:hidden team-content-animate">
+                                <h3 class="text-4xl md:text-5xl font-black mb-2" style="font-family: 'Pretendard', sans-serif; color: #000000; line-height: 1.2;">
+                                    릴리
+                                </h3>
+                                <p class="text-lg md:text-xl font-medium" style="color: #000000;">
+                                    AI 크리에이터 / AI 마케팅 PM
+                                </p>
+                            </div>
+                            
+                            <!-- Content Section (Mobile: Second, Desktop: Right) -->
+                            <div class="flex-1 max-w-2xl lg:text-right order-1 lg:order-2 lg:pt-32">
+                                <!-- Key Highlight -->
+                                <div class="mb-10 team-content-animate" style="animation-delay: 0.1s;">
+                                    <p class="sub-title lg:text-right" style="color: #000000;">
+                                        1만 명 이상이 참여한 셀피쉬클럽<br class="md:hidden"> AI 마케팅 프로젝트<br>
+                                        공유회 및 챌린지 총괄 PM
+                                    </p>
+                                </div>
+                                
+                                <!-- Details -->
+                                <div class="space-y-6 team-content-animate lg:text-right" style="color: #333333; animation-delay: 0.2s;">
+                                    <p class="body-small">
+                                        셀피쉬클럽<br class="md:hidden"> AI 공유회·챌린지·멤버십 프로그램을<br class="md:hidden"> 총괄 PM으로 운영하며,<br>
+                                        콘텐츠 기획부터 참여자 관리, DB 자동화,<br class="md:hidden"> 서비스 운영까지 전 과정을 책임
+                                    </p>
+                                    <p class="body-small">
+                                        기업·공공기관·브랜드 협업 프로젝트에서<br class="md:hidden"> AI 콘텐츠 제작과 실무 교육을 병행하며,<br>
+                                        기획–제작–운영이 연결되는<br class="md:hidden"> 실행 중심 프로젝트를 다수 수행
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <!-- Left Column: Name, Title & Image (Mobile: Third, Desktop: Left) -->
+                            <div class="flex-shrink-0 flex flex-col order-2 lg:order-1" style="height: 100%;">
+                                <!-- Name & Title (Desktop Only) -->
+                                <div class="mb-8 team-content-animate hidden lg:block">
+                                    <h3 class="text-4xl md:text-5xl font-black mb-2" style="font-family: 'Pretendard', sans-serif; color: #000000; line-height: 1.2;">
+                                        릴리
+                                    </h3>
+                                    <p class="text-lg md:text-xl font-medium" style="color: #000000;">
+                                        AI 크리에이터 / AI 마케팅 PM
+                                    </p>
+                                </div>
+                                
+                                <!-- Image Section - Natural Photo with Animation -->
+                                <div class="team-image-wrapper flex-grow flex items-end justify-center lg:justify-start lg:-mb-24">
+                                    <div class="relative flex justify-center lg:justify-start">
+                                        <img src="https://www.genspark.ai/api/files/s/rkrDmq3o" alt="릴리" class="w-80 h-auto md:w-[420px] object-cover object-bottom" style="filter: brightness(1.1) contrast(1.15) saturate(1.1);">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 4: 다니 - Dark Section (#1a1a1a) -->
+                <div class="pt-16 md:pt-32 pb-16 md:pb-32 px-6 md:px-12 lg:px-20" style="background: #1a1a1a; width: 100%;">
+                    <div class="max-w-7xl mx-auto">
+                        <div class="flex flex-col lg:flex-row items-start gap-12 lg:gap-20 team-member-card">
+                            <!-- Name & Title (Mobile: First, Desktop: With Image) -->
+                            <div class="w-full lg:hidden team-content-animate">
+                                <h3 class="text-4xl md:text-5xl font-black mb-2" style="font-family: 'Pretendard', sans-serif; color: #ffffff; line-height: 1.2;">
+                                    다니
+                                </h3>
+                                <p class="text-lg md:text-xl font-medium" style="color: #DEE331;">
+                                    AI 크리에이터 / AI 마케팅 PM
+                                </p>
+                            </div>
+                            
+                            <!-- Content Section (Mobile: Second, Desktop: Right) -->
+                            <div class="flex-1 max-w-2xl lg:text-right order-1 lg:order-2 lg:pt-32">
+                                <!-- Key Highlight -->
+                                <div class="mb-10 team-content-animate" style="animation-delay: 0.1s;">
+                                    <p class="sub-title lg:text-right" style="color: #ffffff;">
+                                        광고 없이 1,000만 조회!<br>
+                                        성과로 증명하는 AI 콘텐츠 전문가
+                                    </p>
+                                </div>
+                                
+                                <!-- Details -->
+                                <div class="space-y-6 team-content-animate lg:text-right" style="color: #d1d5db; animation-delay: 0.2s;">
+                                    <p class="body-small">
+                                        AI 기반 숏폼·영상 콘텐츠를<br class="md:hidden"> 기획–제작–실험까지 직접 수행하며,<br>
+                                        유저 반응 데이터를 바탕으로<br class="md:hidden"> 크리에이티브를 개선·확장하는<br class="md:hidden"> 실행형 크리에이터
+                                    </p>
+                                    <p class="body-small">
+                                        다수의 기업·공공기관·교육 현장에서<br class="md:hidden"> AI 영상·숏폼·상세페이지 제작 프로젝트 및<br class="md:hidden"> 실무 교육에 참여
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <!-- Left Column: Name, Title & Image (Mobile: Third, Desktop: Left) -->
+                            <div class="flex-shrink-0 flex flex-col order-2 lg:order-1" style="height: 100%;">
+                                <!-- Name & Title (Desktop Only) -->
+                                <div class="mb-8 team-content-animate hidden lg:block">
+                                    <h3 class="text-4xl md:text-5xl font-black mb-2" style="font-family: 'Pretendard', sans-serif; color: #ffffff; line-height: 1.2;">
+                                        다니
+                                    </h3>
+                                    <p class="text-lg md:text-xl font-medium" style="color: #DEE331;">
+                                        AI 크리에이터 / AI 마케팅 PM
+                                    </p>
+                                </div>
+                                
+                                <!-- Image Section - Natural Photo with Animation -->
+                                <div class="team-image-wrapper flex-grow flex items-end justify-center lg:justify-start lg:-mb-24">
+                                    <div class="relative flex justify-center lg:justify-start">
+                                        <img src="https://www.genspark.ai/api/files/s/Hl7FiZZ7" alt="다니" class="w-72 h-auto md:w-96 object-cover object-bottom">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+            
+        </div>
+    </section>
+    
+    <!-- Partners Section -->
+    <section id="partners" class="py-16 md:py-24" style="background-color: #1a1a1a;">
+        <div class="container mx-auto px-6">
+            <h2 class="section-title text-center mb-4">
+                <span class="gradient-text">PARTNERS</span>
+            </h2>
+            
+            <p class="body text-center mb-12 text-gray-300">
+                글로벌 AI 선도 기업들과<br class="md:hidden"> 긴밀한 기술 파트너십을 구축하여<br>
+                최신 AI 기술을<br class="md:hidden"> 실무 마케팅에 적용하고 있습니다.
+            </p>
+            
+            <!-- Partner Logos - 4 columns x 2 rows -->
+            <div class="max-w-5xl mx-auto">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <!-- Partner Logo 1 - Copilot -->
+                    <div class="flex items-center justify-center p-4 bg-white rounded-lg h-20">
+                        <img src="https://www.genspark.ai/api/files/s/tI5pzyxU" alt="Copilot" class="max-h-full w-auto object-contain">
+                    </div>
+                    <!-- Partner Logo 2 - wrtn -->
+                    <div class="flex items-center justify-center p-4 bg-white rounded-lg h-20">
+                        <img src="https://www.genspark.ai/api/files/s/0MWZoKRj" alt="wrtn" class="max-h-full w-auto object-contain">
+                    </div>
+                    <!-- Partner Logo 3 - Hookable -->
+                    <div class="flex items-center justify-center p-4 bg-white rounded-lg h-20">
+                        <img src="https://www.genspark.ai/api/files/s/EkraskBF" alt="Hookable" class="max-h-full w-auto object-contain">
+                    </div>
+                    <!-- Partner Logo 4 - tiro -->
+                    <div class="flex items-center justify-center p-4 bg-white rounded-lg h-20">
+                        <img src="https://www.genspark.ai/api/files/s/4eM39kBZ" alt="tiro" class="max-h-full w-auto object-contain">
+                    </div>
+                    <!-- Partner Logo 5 - LilysAI -->
+                    <div class="flex items-center justify-center p-4 bg-white rounded-lg h-20">
+                        <img src="https://www.genspark.ai/api/files/s/RG0SvL3Y" alt="LilysAI" class="max-h-full w-auto object-contain">
+                    </div>
+                    <!-- Partner Logo 6 - replit -->
+                    <div class="flex items-center justify-center p-4 bg-white rounded-lg h-20">
+                        <img src="https://www.genspark.ai/api/files/s/hcAebTUX" alt="replit" class="max-h-full w-auto object-contain">
+                    </div>
+                    <!-- Partner Logo 7 - Gamma -->
+                    <div class="flex items-center justify-center p-4 bg-white rounded-lg h-20">
+                        <img src="https://www.genspark.ai/api/files/s/viXAGWDa" alt="Gamma" class="max-h-full w-auto object-contain">
+                    </div>
+                    <!-- Empty slot for 4-column layout -->
+                    <div class="hidden md:block"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="section-padding" style="background: #000000;">
+        <div class="container mx-auto px-6">
+            <h2 class="section-title text-center mb-6">
+                <span class="gradient-text">PORTFOLIO</span>
+            </h2>
+            
+            <!-- Category Filter -->
+            <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <button class="filter-btn active" data-category="all">
+                    전체
+                </button>
+                <button class="filter-btn" data-category="애니메이션">
+                    애니메이션
+                </button>
+                <button class="filter-btn" data-category="3D">
+                    3D
+                </button>
+                <button class="filter-btn" data-category="실사 기반">
+                    실사 기반
+                </button>
+                <button class="filter-btn" data-category="상세페이지">
+                    상세페이지
+                </button>
+            </div>
+            
+            <!-- Category Description -->
+            <div id="mainCategoryDescription" class="category-description" style="display: none; max-width: 800px; margin: 0 auto 3rem; padding: 0; background: none; border: none; color: #ffffff; line-height: 1.8; text-align: center; font-size: 1rem;">
+                <!-- Description will be dynamically inserted here -->
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto" id="portfolioContainer">
+                <!-- Portfolio items will be dynamically loaded from database -->
+                <div class="col-span-full text-center py-12">
+                    <i class="fas fa-spinner fa-spin text-4xl text-primary mb-4"></i>
+                    <p class="text-gray-400">포트폴리오를 불러오는 중...</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="portfolio.html" class="inline-flex items-center gap-2 gradient-bg text-gray-900 px-8 py-4 rounded-full font-semibold text-lg hover:opacity-90 transition">
+                    전체 포트폴리오 보기
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+
+        </div>
+    </section>
+    
+    <!-- Service Section -->
+    <section id="services" class="section-padding" style="background: #f5f5f5;">
+        <div class="container mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center mb-12 max-w-4xl mx-auto">
+                <h2 class="section-title mb-6">
+                    <span style="color: #1a1a1a;">SERVICE</span>
+                </h2>
+                <p class="body" style="color: #333333;">
+                    결국 우리 고객은 사람입니다.<br>
+                    전환을 일으키기 위해서는<br class="md:hidden"> 사람이 설득되어야 하기에,<br>
+                    인지 심리학과 행동 경제학을<br class="md:hidden"> 활용하여<br>
+                    실제 구매 행동이 일어나는<br class="md:hidden"> 구조를 설계합니다.
+                </p>
+            </div>
+            
+            <!-- Main Service Categories -->
+            <div class="max-w-7xl mx-auto space-y-16">
+                
+                <!-- Category 1: AI크리에이티브 + 전체 워크플로우 -->
+                <div>
+                    <h3 class="text-3xl md:text-4xl font-bold text-center mb-12" style="color: #1a1a1a;">AI크리에이티브 + 전체 워크플로우</h3>
+                    
+                    <!-- Table Layout -->
+                    <div class="bg-gray-900 rounded-2xl overflow-hidden shadow-xl border border-gray-700">
+                        <!-- Header Row -->
+                        <div class="grid grid-cols-4 bg-gray-800 border-b-2 border-gray-600">
+                            <div class="p-6 border-r border-gray-600"></div>
+                            <div class="p-6 border-r border-gray-600 opacity-60">
+                                <h4 class="text-lg font-bold text-gray-400 text-center">이미지, 카드뉴스</h4>
+                            </div>
+                            <div class="p-6 border-r border-gray-600" style="background: rgba(222, 227, 49, 0.1);">
+                                <h4 class="text-xl font-bold text-center" style="color: #DEE331;">상세페이지</h4>
+                            </div>
+                            <div class="p-6" style="background: rgba(222, 227, 49, 0.1);">
+                                <h4 class="text-xl font-bold text-center" style="color: #DEE331;">영상</h4>
+                            </div>
+                        </div>
+                        
+                        <!-- Row 1: 내용 (포트폴리오 보기 버튼 포함) -->
+                        <div class="grid grid-cols-4 bg-gray-800 border-b border-gray-700">
+                            <div class="p-6 border-r border-gray-600 bg-gray-700 flex items-center justify-center">
+                                <h5 class="text-lg font-bold text-white text-center">내용</h5>
+                            </div>
+                            <div class="p-6 border-r border-gray-600 opacity-60">
+                                <div class="flex flex-col h-full">
+                                    <p class="text-sm text-gray-400 leading-relaxed flex-grow">유저가 반응하는 말 (LMF)을 검증하는 실험형 크리에이티브 제작</p>
+                                </div>
+                            </div>
+                            <div class="p-6 border-r border-gray-600" style="background: rgba(222, 227, 49, 0.05);">
+                                <div class="flex flex-col h-full justify-between">
+                                    <p class="text-sm text-gray-300 leading-relaxed mb-4 flex-grow">브랜드와 캠페인 목표(회원가입, 구매 등) 에 최적화된 전환형 랜딩페이지 제작</p>
+                                    <div class="flex justify-center">
+                                        <a href="portfolio.html" class="px-6 py-2 rounded font-bold transition inline-block text-sm" style="background: #DEE331; color: #1a1a1a;">포트폴리오 보기</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-6" style="background: rgba(222, 227, 49, 0.05);">
+                                <div class="flex flex-col h-full justify-between">
+                                    <p class="text-sm text-gray-300 leading-relaxed mb-4 flex-grow">애니메이션부터 제품 원리까지 목적에 따른 콘셉과 스토리텔링기획 통해 효과적인 제품 홍보/브랜딩 영상 제작</p>
+                                    <div class="flex justify-center">
+                                        <a href="portfolio.html" class="px-6 py-2 rounded font-bold transition inline-block text-sm" style="background: #DEE331; color: #1a1a1a;">포트폴리오 보기</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Row 2: 기획 과정, AI 생성 프롬프트 등을 포함한 워크플로우 제공 -->
+                        <div class="grid grid-cols-4 bg-gray-850 border-b border-gray-700">
+                            <div class="p-6 border-r border-gray-600 bg-gray-700 flex items-center">
+                                <h5 class="text-base font-bold text-white text-center leading-tight">기획 과정, AI 생성 프롬프트 등을 포함한 워크플로우 제공</h5>
+                            </div>
+                            <div class="p-6 border-r border-gray-600 flex items-center justify-center opacity-60">
+                                <span class="text-2xl font-bold text-gray-500">V</span>
+                            </div>
+                            <div class="p-6 border-r border-gray-600 flex items-center justify-center" style="background: rgba(222, 227, 49, 0.05);">
+                                <span class="text-2xl font-bold" style="color: #DEE331;">V</span>
+                            </div>
+                            <div class="p-6 flex items-center justify-center" style="background: rgba(222, 227, 49, 0.05);">
+                                <span class="text-2xl font-bold" style="color: #DEE331;">V</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Row 3: 추후 수정/확장 가능한 원본 디자인 파일 제공 -->
+                        <div class="grid grid-cols-4 bg-gray-800">
+                            <div class="p-6 border-r border-gray-600 bg-gray-700 flex items-center">
+                                <h5 class="text-base font-bold text-white text-center leading-tight">추후 수정/확장 가능한 원본 디자인 파일 제공</h5>
+                            </div>
+                            <div class="p-6 border-r border-gray-600 flex items-center justify-center opacity-60">
+                                <span class="text-2xl font-bold text-gray-500">-</span>
+                            </div>
+                            <div class="p-6 border-r border-gray-600 flex items-center justify-center" style="background: rgba(222, 227, 49, 0.05);">
+                                <span class="text-2xl font-bold" style="color: #DEE331;">V</span>
+                            </div>
+                            <div class="p-6 flex items-center justify-center" style="background: rgba(222, 227, 49, 0.05);">
+                                <span class="text-2xl font-bold" style="color: #DEE331;">V</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Category 2: 컨설팅 / 교육 -->
+                <div>
+                    <h3 class="text-3xl md:text-4xl font-bold text-center mb-12" style="color: #1a1a1a;">컨설팅 / 교육</h3>
+                    
+                    <!-- Table Layout -->
+                    <div class="bg-gray-900 rounded-2xl overflow-hidden shadow-xl border border-gray-700">
+                        <!-- Header Row with 3 columns -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 bg-gray-800 border-b-2 border-gray-600">
+                            <div class="p-6 border-r border-gray-600" style="background: rgba(222, 227, 49, 0.1);">
+                                <h4 class="text-xl font-bold text-center" style="color: #DEE331;">AX 진단 컨설팅</h4>
+                            </div>
+                            <div class="p-6 border-r border-gray-600" style="background: rgba(222, 227, 49, 0.1);">
+                                <h4 class="text-xl font-bold text-center" style="color: #DEE331;">데이터 분석 / 퍼널 개선 컨설팅</h4>
+                            </div>
+                            <div class="p-6" style="background: rgba(222, 227, 49, 0.1);">
+                                <h4 class="text-xl font-bold text-center" style="color: #DEE331;">AI 툴 활용 및 콘텐츠 제작 교육</h4>
+                            </div>
+                        </div>
+                        
+                        <!-- Description Row -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 bg-gray-800 border-b border-gray-700">
+                            <div class="p-6 border-r border-gray-600">
+                                <p class="text-sm text-gray-300 leading-relaxed text-center">조직의 현재 업무·마케팅·콘텐츠 흐름을 기준으로<br>AI가 실제 성과로 연결될 수 있는<br>AX 적용 수준과 개선 포인트를 진단</p>
+                            </div>
+                            <div class="p-6 border-r border-gray-600">
+                                <p class="text-sm text-gray-300 leading-relaxed text-center">유저플로우에 따른 퍼널/<br>콘텐츠 개선 과정과<br>대시보드 설계</p>
+                            </div>
+                            <div class="p-6">
+                                <p class="text-sm text-gray-300 leading-relaxed text-center">AI를 기반으로 콘텐츠 제작 및<br>마케팅 운영을 반복 실행할 수 있도록<br>역량 내재화</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Content Row with Bullet Points -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 bg-gray-850">
+                            <!-- Column 1: AX 진단 컨설팅 -->
+                            <div class="p-6 border-r border-gray-600">
+                                <ul class="text-gray-300 text-sm space-y-3">
+                                    <li class="flex items-start gap-2">
+                                        <span style="color: #DEE331;">•</span>
+                                        <span>현재 업무·마케팅 프로세스 기준 AX 성숙도 진단</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span style="color: #DEE331;">•</span>
+                                        <span>콘텐츠 제작·운영·데이터 활용 흐름 분석</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span style="color: #DEE331;">•</span>
+                                        <span>불필요한 툴 사용 / 비용을 구간 도출</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span style="color: #DEE331;">•</span>
+                                        <span>조직 규모·리소스에 맞는 AX 적용 우선순위 제안</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span style="color: #DEE331;">•</span>
+                                        <span>진단 결과를 바탕으로 한 실행 가능한 워크플로우 방향 제시</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <!-- Column 2: 데이터 분석 / 퍼널 개선 컨설팅 -->
+                            <div class="p-6 border-r border-gray-600">
+                                <ul class="text-gray-300 text-sm space-y-3">
+                                    <li class="flex items-start gap-2">
+                                        <span style="color: #DEE331;">•</span>
+                                        <span>유저 획득 → 랜딩 → 행동 (문의/구매/가입) 단계별 병목 진단 (히트맵, GA 등 활용)</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span style="color: #DEE331;">•</span>
+                                        <span>메시지·크리에이티브·페이지 구조 개선 제안</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span style="color: #DEE331;">•</span>
+                                        <span>고객사 맞춤 측정, 광고 대시보드 제공</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <!-- Column 3: AI 툴 활용 및 콘텐츠 제작 교육 -->
+                            <div class="p-6">
+                                <ul class="text-gray-300 text-sm space-y-3">
+                                    <li class="flex items-start gap-2">
+                                        <span style="color: #DEE331;">•</span>
+                                        <span>숏폼 제작 실무</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span style="color: #DEE331;">•</span>
+                                        <span>랜딩페이지 제작 실습</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span style="color: #DEE331;">•</span>
+                                        <span>AI 실전 마케팅 워크샵</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+    
+    <!-- Project Review Section -->
+    <section id="reviews" class="section-padding" style="background: #f5f5f5;">
+        <div class="container mx-auto px-6">
+            <h2 class="section-title text-center mb-16" style="color: #1a1a1a;">
+                PROJECT REVIEW
+            </h2>
+            
+            <!-- Client Testimonials Slider - Auto Infinite Loop -->
+            <div class="max-w-6xl mx-auto">
+                <div class="overflow-hidden">
+                    <div id="testimonialSlider" class="flex gap-6 transition-transform duration-700 ease-linear">
+                        <!-- Testimonial 1 -->
+                        <div class="flex-shrink-0 w-full md:w-[calc(50%-12px)] bg-white p-8 rounded-2xl border-2 border-gray-200 hover:border-primary transition shadow-lg">
+                            <div class="flex items-center gap-1 mb-4">
+                                <i class="fas fa-star text-primary"></i>
+                                <i class="fas fa-star text-primary"></i>
+                                <i class="fas fa-star text-primary"></i>
+                                <i class="fas fa-star text-primary"></i>
+                                <i class="fas fa-star text-primary"></i>
+                            </div>
+                            <p class="body text-gray-700 mb-6">
+                                단순히 영상만 제작하는 것이 아니라,<br class="md:hidden"> 우리 브랜드의 전환 목표를<br class="md:hidden"> 정확히 이해하고<br>
+                                전략적으로 접근해 주셨어요.<br class="md:hidden"> 결과적으로 전환율이<br class="md:hidden"> 30% 이상 증가했습니다.
+                            </p>
+                            <div class="border-t border-primary/20 pt-4">
+                                <p class="body-small text-gray-900 font-semibold">A사 마케팅 팀장</p>
+                                <p class="caption text-gray-600">커머스 업종</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Testimonial 2 -->
+                        <div class="flex-shrink-0 w-full md:w-[calc(50%-12px)] bg-white p-8 rounded-2xl border-2 border-gray-200 hover:border-primary transition shadow-lg">
+                            <div class="flex items-center gap-1 mb-4">
+                                <i class="fas fa-star text-primary"></i>
+                                <i class="fas fa-star text-primary"></i>
+                                <i class="fas fa-star text-primary"></i>
+                                <i class="fas fa-star text-primary"></i>
+                                <i class="fas fa-star text-primary"></i>
+                            </div>
+                            <p class="body text-gray-700 mb-6">
+                                AI 도구를 활용한 워크플로우를<br class="md:hidden"> 구축해 주셔서,<br>
+                                이제 우리 팀도 자체적으로<br class="md:hidden"> 고퀄리티 콘텐츠를<br class="md:hidden"> 빠르게 제작할 수 있게 되었습니다.<br>
+                                교육까지 진행해 주셔서<br class="md:hidden"> 정말 감사합니다.
+                            </p>
+                            <div class="border-t border-primary/20 pt-4">
+                                <p class="body-small text-gray-900 font-semibold">B사 콘텐츠 디렉터</p>
+                                <p class="caption text-gray-600">교육 서비스 업종</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Testimonial 3 -->
+                        <div class="flex-shrink-0 w-full md:w-[calc(50%-12px)] bg-white p-8 rounded-2xl border-2 border-gray-200 hover:border-primary transition shadow-lg">
+                            <div class="flex items-center gap-1 mb-4">
+                                <i class="fas fa-star text-primary"></i>
+                                <i class="fas fa-star text-primary"></i>
+                                <i class="fas fa-star text-primary"></i>
+                                <i class="fas fa-star text-primary"></i>
+                                <i class="fas fa-star text-primary"></i>
+                            </div>
+                            <p class="body text-gray-700 mb-6">
+                                10년 이상의 마케팅 경험이<br class="md:hidden"> 느껴지는 전략적 접근이<br class="md:hidden"> 인상적이었습니다.<br>
+                                우리 산업군에 최적화된<br class="md:hidden"> 크리에이티브를 제안해 주셔서<br>
+                                성과가 바로 나타났어요.
+                            </p>
+                            <div class="border-t border-primary/20 pt-4">
+                                <p class="body-small text-gray-900 font-semibold">C사 대표</p>
+                                <p class="caption text-gray-600">SaaS 업종</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Testimonial 4 -->
+                        <div class="flex-shrink-0 w-full md:w-[calc(50%-12px)] bg-white p-8 rounded-2xl border-2 border-gray-200 hover:border-primary transition shadow-lg">
+                            <div class="flex items-center gap-1 mb-4">
+                                <i class="fas fa-star text-primary"></i>
+                                <i class="fas fa-star text-primary"></i>
+                                <i class="fas fa-star text-primary"></i>
+                                <i class="fas fa-star text-primary"></i>
+                                <i class="fas fa-star text-primary"></i>
+                            </div>
+                            <p class="body text-gray-700 mb-6">
+                                프로젝트 진행 과정에서<br class="md:hidden"> 재현 가능한 프로세스를<br class="md:hidden"> 문서화해 주셔서,<br>
+                                이후에도 같은 퀄리티의<br class="md:hidden"> 결과물을 계속<br class="md:hidden"> 만들어낼 수 있게 되었습니다.<br>
+                                진정한 성장 파트너입니다.
+                            </p>
+                            <div class="border-t border-primary/20 pt-4">
+                                <p class="body-small text-gray-900 font-semibold">D사 마케팅 담당자</p>
+                                <p class="caption text-gray-600">브랜드 커머스</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Duplicate for infinite loop -->
+                        <!-- Testimonial 1 (Clone) -->
+                        <div class="flex-shrink-0 w-full md:w-[calc(50%-12px)] bg-white p-8 rounded-2xl border-2 border-gray-200 hover:border-primary transition shadow-lg">
+                            <div class="flex items-center gap-1 mb-4">
+                                <i class="fas fa-star text-primary"></i>
+                                <i class="fas fa-star text-primary"></i>
+                                <i class="fas fa-star text-primary"></i>
+                                <i class="fas fa-star text-primary"></i>
+                                <i class="fas fa-star text-primary"></i>
+                            </div>
+                            <p class="body text-gray-700 mb-6">
+                                단순히 영상만 제작하는 것이 아니라,<br class="md:hidden"> 우리 브랜드의 전환 목표를<br class="md:hidden"> 정확히 이해하고<br>
+                                전략적으로 접근해 주셨어요.<br class="md:hidden"> 결과적으로 전환율이<br class="md:hidden"> 30% 이상 증가했습니다.
+                            </p>
+                            <div class="border-t border-primary/20 pt-4">
+                                <p class="body-small text-gray-900 font-semibold">A사 마케팅 팀장</p>
+                                <p class="caption text-gray-600">커머스 업종</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Testimonial 2 (Clone) -->
+                        <div class="flex-shrink-0 w-full md:w-[calc(50%-12px)] bg-white p-8 rounded-2xl border-2 border-gray-200 hover:border-primary transition shadow-lg">
+                            <div class="flex items-center gap-1 mb-4">
+                                <i class="fas fa-star text-primary"></i>
+                                <i class="fas fa-star text-primary"></i>
+                                <i class="fas fa-star text-primary"></i>
+                                <i class="fas fa-star text-primary"></i>
+                                <i class="fas fa-star text-primary"></i>
+                            </div>
+                            <p class="body text-gray-700 mb-6">
+                                AI 도구를 활용한 워크플로우를<br class="md:hidden"> 구축해 주셔서,<br>
+                                이제 우리 팀도 자체적으로<br class="md:hidden"> 고퀄리티 콘텐츠를<br class="md:hidden"> 빠르게 제작할 수 있게 되었습니다.<br>
+                                교육까지 진행해 주셔서<br class="md:hidden"> 정말 감사합니다.
+                            </p>
+                            <div class="border-t border-primary/20 pt-4">
+                                <p class="body-small text-gray-900 font-semibold">B사 콘텐츠 디렉터</p>
+                                <p class="caption text-gray-600">교육 서비스 업종</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Instagram Feed Section -->
+    <section id="instagram" class="section-padding" style="background: #f5f5f5;">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="section-title mb-6">
+                    <span style="color: #1a1a1a;">INSTAGRAM</span>
+                </h2>
+                <p class="body mb-6" style="color: #333333;">
+                    젬마를 팔로우하고,<br class="md:hidden"> SELFISH AI LAB 최신 소식과<br class="md:hidden"> AI 마케팅 인사이트를 확인해보세요!
+                </p>
+                <a href="https://www.instagram.com/zemma.selfishclub/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold transition" style="background: #1a1a1a; color: #DEE331;">
+                    <i class="fab fa-instagram text-xl"></i>
+                    @zemma.selfishclub 팔로우하기
+                </a>
+            </div>
+            
+            <!-- Instagram Embed Grid -->
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4" id="instagramFeed">
+                    <!-- Instagram posts will be embedded here -->
+                    <!-- Placeholder for manual embed codes -->
+                    
+                    <!-- Post 1 - Placeholder -->
+                    <div class="instagram-post-wrapper bg-white rounded-lg overflow-hidden shadow-lg aspect-square flex items-center justify-center">
+                        <div class="text-center p-6">
+                            <i class="fab fa-instagram text-6xl mb-4" style="color: #E4405F;"></i>
+                            <p class="text-sm text-gray-600">인스타그램 포스트를<br>이곳에 임베드하세요</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Post 2 - Placeholder -->
+                    <div class="instagram-post-wrapper bg-white rounded-lg overflow-hidden shadow-lg aspect-square flex items-center justify-center">
+                        <div class="text-center p-6">
+                            <i class="fab fa-instagram text-6xl mb-4" style="color: #E4405F;"></i>
+                            <p class="text-sm text-gray-600">인스타그램 포스트를<br>이곳에 임베드하세요</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Post 3 - Placeholder -->
+                    <div class="instagram-post-wrapper bg-white rounded-lg overflow-hidden shadow-lg aspect-square flex items-center justify-center">
+                        <div class="text-center p-6">
+                            <i class="fab fa-instagram text-6xl mb-4" style="color: #E4405F;"></i>
+                            <p class="text-sm text-gray-600">인스타그램 포스트를<br>이곳에 임베드하세요</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Post 4 - Placeholder (hidden on mobile) -->
+                    <div class="instagram-post-wrapper bg-white rounded-lg overflow-hidden shadow-lg aspect-square flex items-center justify-center hidden md:flex">
+                        <div class="text-center p-6">
+                            <i class="fab fa-instagram text-6xl mb-4" style="color: #E4405F;"></i>
+                            <p class="text-sm text-gray-600">인스타그램 포스트를<br>이곳에 임베드하세요</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Post 5 - Placeholder (hidden on mobile) -->
+                    <div class="instagram-post-wrapper bg-white rounded-lg overflow-hidden shadow-lg aspect-square flex items-center justify-center hidden md:flex">
+                        <div class="text-center p-6">
+                            <i class="fab fa-instagram text-6xl mb-4" style="color: #E4405F;"></i>
+                            <p class="text-sm text-gray-600">인스타그램 포스트를<br>이곳에 임베드하세요</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Post 6 - Placeholder (hidden on mobile) -->
+                    <div class="instagram-post-wrapper bg-white rounded-lg overflow-hidden shadow-lg aspect-square flex items-center justify-center hidden md:flex">
+                        <div class="text-center p-6">
+                            <i class="fab fa-instagram text-6xl mb-4" style="color: #E4405F;"></i>
+                            <p class="text-sm text-gray-600">인스타그램 포스트를<br>이곳에 임베드하세요</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding" style="background-color: #DEE331;">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4" style="color: #1a1a1a;">
+                        프로젝트/컨설팅 문의
+                    </h2>
+                    <p class="text-lg text-gray-800">
+                        AI 기반 마케팅 프로젝트가 필요하신가요?<br>
+                        지금 바로 문의해 주세요.
+                    </p>
+                </div>
+                
+                <!-- Contact Form -->
+                <form id="contactForm" class="space-y-6">
+                    <!-- 회사명 -->
+                    <div class="space-y-2">
+                        <label class="block font-semibold text-base" style="color: #1a1a1a;">
+                            회사명(브랜드명) <span style="color: #d32f2f;">*</span>
+                        </label>
+                        <input type="text" name="company" placeholder="회사명 또는 브랜드명을 입력해주세요" class="w-full bg-white border-2 border-gray-900 rounded-lg px-4 py-3 focus:outline-none focus:border-gray-700 transition" style="color: #1a1a1a;" required>
+                    </div>
+                    
+                    <!-- 담당자 정보 -->
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <label class="block font-semibold text-base" style="color: #1a1a1a;">
+                                담당자 성함 <span style="color: #d32f2f;">*</span>
+                            </label>
+                            <input type="text" name="name" placeholder="홍길동" class="w-full bg-white border-2 border-gray-900 rounded-lg px-4 py-3 focus:outline-none focus:border-gray-700 transition" style="color: #1a1a1a;" required>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block font-semibold text-base" style="color: #1a1a1a;">
+                                연락처 <span style="color: #d32f2f;">*</span>
+                            </label>
+                            <input type="tel" name="phone" placeholder="010-0000-0000" class="w-full bg-white border-2 border-gray-900 rounded-lg px-4 py-3 focus:outline-none focus:border-gray-700 transition" style="color: #1a1a1a;" required>
+                        </div>
+                    </div>
+                    
+                    <!-- 이메일 -->
+                    <div class="space-y-2">
+                        <label class="block font-semibold text-base" style="color: #1a1a1a;">
+                            이메일 <span style="color: #d32f2f;">*</span>
+                        </label>
+                        <input type="email" name="email" placeholder="example@email.com" class="w-full bg-white border-2 border-gray-900 rounded-lg px-4 py-3 focus:outline-none focus:border-gray-700 transition" style="color: #1a1a1a;" required>
+                    </div>
+                    
+                    <!-- 문의 유형 -->
+                    <div class="space-y-2">
+                        <label class="block font-semibold text-base" style="color: #1a1a1a;">
+                            문의 유형 <span style="color: #d32f2f;">*</span>
+                        </label>
+                        <select name="inquiry_type" class="w-full bg-white border-2 border-gray-900 rounded-lg px-4 py-3 focus:outline-none focus:border-gray-700 transition" style="color: #1a1a1a;" required>
+                            <option value="">선택해주세요</option>
+                            <option value="영상 콘텐츠">영상 콘텐츠 제작</option>
+                            <option value="상세페이지">상세페이지 제작</option>
+                            <option value="크리에이티브">크리에이티브 제작</option>
+                            <option value="워크플로우">AI 워크플로우 구축</option>
+                            <option value="컨설팅">마케팅 컨설팅</option>
+                            <option value="기타">기타</option>
+                        </select>
+                    </div>
+                    
+                    <!-- 문의 내용 -->
+                    <div class="space-y-2">
+                        <label class="block font-semibold text-base" style="color: #1a1a1a;">
+                            문의 내용 <span style="color: #d32f2f;">*</span>
+                        </label>
+                        <textarea name="message" rows="6" placeholder="프로젝트 내용, 예산, 일정 등 자유롭게 작성해주세요" class="w-full bg-white border-2 border-gray-900 rounded-lg px-4 py-3 focus:outline-none focus:border-gray-700 transition resize-none" style="color: #1a1a1a;" required></textarea>
+                    </div>
+                    
+                    <!-- 개인정보 수집 동의 -->
+                    <div class="space-y-4 bg-white border-2 border-gray-900 rounded-lg p-6">
+                        <h3 class="font-semibold text-base" style="color: #1a1a1a;">개인정보 수집 이용 동의 안내</h3>
+                        <div class="text-sm space-y-3 max-h-60 overflow-y-auto" style="color: #1a1a1a;">
+                            <p>본 문의를 처리하기 위해 귀하의 개인정보를 수집 및 이용하고자 합니다. 아래의 내용을 확인하신 후 동의해 주세요.</p>
+                            
+                            <div>
+                                <p class="font-semibold mb-1">1. 수집하는 개인정보 항목</p>
+                                <p>- 필수 항목: 회사명, 담당자 성함, 이메일, 연락처, 문의 내용</p>
+                            </div>
+                            
+                            <div>
+                                <p class="font-semibold mb-1">2. 개인정보의 수집 및 이용 목적</p>
+                                <p>- 문의 사항 처리 및 답변 제공</p>
+                                <p>- 서비스 관련 안내 및 상담</p>
+                            </div>
+                            
+                            <div>
+                                <p class="font-semibold mb-1">3. 개인정보의 보유 및 이용 기간</p>
+                                <p>- 수집된 개인정보는 문의 처리 완료 후 1년간 보관되며, 이후 지체 없이 파기됩니다.</p>
+                            </div>
+                            
+                            <div>
+                                <p class="font-semibold mb-1">4. 개인정보 제공 동의 여부</p>
+                                <p>- 귀하는 개인정보 제공에 동의하지 않을 권리가 있으며, 동의하지 않을 경우 서비스 이용에 제한이 있을 수 있습니다.</p>
+                            </div>
+                            
+                            <div>
+                                <p class="font-semibold mb-1">5. 기타 사항</p>
+                                <p>- 개인정보 처리에 대한 자세한 내용은 당사의 개인정보처리방침을 참고해 주세요.</p>
+                            </div>
+                        </div>
+                        
+                        <label class="flex items-center gap-3 p-4 bg-yellow-50 rounded-lg border-2 border-gray-900 hover:bg-yellow-100 transition cursor-pointer mt-4">
+                            <input type="checkbox" name="privacy_agree" class="w-5 h-5 rounded" style="accent-color: #1a1a1a;" required>
+                            <span style="color: #1a1a1a;">위 내용을 확인하였으며, 개인정보 수집 및 이용에 <strong>동의합니다.</strong> <span style="color: #d32f2f;">*</span></span>
+                        </label>
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <div class="text-center pt-6">
+                        <button type="submit" class="bg-gray-900 text-primary px-12 py-4 rounded-full font-bold text-lg hover:bg-gray-800 transition inline-flex items-center justify-center gap-2 shadow-lg">
+                            <i class="fas fa-paper-plane"></i>
+                            문의 보내기
+                        </button>
+                    </div>
+                    
+                    <!-- Success Message -->
+                    <div id="formSuccess" class="hidden text-center p-8 bg-white border-4 border-gray-900 rounded-2xl shadow-2xl">
+                        <i class="fas fa-check-circle text-6xl mb-4" style="color: #4CAF50;"></i>
+                        <h3 class="text-2xl font-bold mb-3" style="color: #1a1a1a;">문의가 접수되었습니다!</h3>
+                        <p class="text-gray-700 text-base">빠른 시일 내에 답변드리겠습니다.</p>
+                    </div>
+                    
+                    <!-- Error Message -->
+                    <div id="formError" class="hidden text-center p-6 bg-red-50 border-2 border-red-500 rounded-lg">
+                        <i class="fas fa-exclamation-circle text-4xl mb-3 text-red-500"></i>
+                        <p class="text-red-700 font-semibold">문의 전송에 실패했습니다. 다시 시도해주세요.</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="dark-bg border-t border-primary/20 text-gray-400 py-12">
+        <div class="container mx-auto px-6">
+            <div class="text-center">
+                <div class="text-xl font-bold text-white mb-4">SELFISH AI LAB</div>
+                <p class="text-sm">© 2024 SELFISH AI LAB. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Floating Contact Button -->
+    <a href="#contact" class="floating-contact-btn" id="floating-contact-btn" title="문의하기">
+        <i class="fas fa-comment-dots"></i>
+    </a>
+    
+    <!-- Video Modal -->
+    <div class="video-modal" id="videoModal">
+        <div class="video-modal-content">
+            <!-- Video player will be dynamically inserted here -->
+        </div>
+    </div>
+    
+    <script src="js/portfolio-data.js"></script>
+<script src="js/main.js?v=20250110-7"></script>
+
+<!-- Instagram Embed Script -->
+<script async src="//www.instagram.com/embed.js"></script>
+
+</body>
+</html>

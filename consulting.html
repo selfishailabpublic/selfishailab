@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>상담하기 - SELFISH AI LAB</title>
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="상담하기 - SELFISH AI LAB">
+    <meta property="og:description" content="AI 기반 마케팅 구조 컨설팅 - SELFISH AI LAB">
+    <meta property="og:image" content="https://www.genspark.ai/api/files/s/Kcu21cvr">
+    <meta property="og:url" content="https://selfishailab.com/consulting.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="상담하기 - SELFISH AI LAB">
+    <meta name="twitter:description" content="AI 기반 마케팅 구조 컨설팅">
+    <meta name="twitter:image" content="https://www.genspark.ai/api/files/s/Kcu21cvr">
+    <meta name="twitter:url" content="https://selfishailab.com/consulting.html">
+    
+    <!-- Toss Payments SDK -->
+    <script src="https://js.tosspayments.com/v1/payment"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Pretendard Font -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            font-family: 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #DEE331 0%, #c5ca28 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .dark-bg {
+            background-color: #0a0a0a;
+        }
+        
+        .dark-card {
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.8) 0%, rgba(10, 10, 10, 0.9) 100%);
+        }
+        
+        .package-card {
+            transition: all 0.3s ease;
+        }
+        
+        .package-card:hover {
+            transform: translateY(-8px);
+            border-color: #D5E02B !important;
+        }
+        
+        .package-card.featured {
+            border-color: #D5E02B;
+            position: relative;
+        }
+        
+        .package-card.featured::before {
+            content: "POPULAR";
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: #D5E02B;
+            color: #000;
+            padding: 4px 16px;
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body class="dark-bg" style="background: #000000;">
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50" style="background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+        <div class="container mx-auto px-6">
+            <div class="flex items-center justify-between h-20">
+                <a href="index.html" class="flex items-center">
+                    <img src="assets/logo-new.png" alt="SELFISH AI LAB" class="h-8 w-auto transition-all duration-300" style="mix-blend-mode: screen; filter: brightness(1.2) sepia(1) saturate(8) hue-rotate(5deg);">
+                </a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html#portfolio" class="text-white hover:text-primary transition font-medium">포트폴리오</a>
+                    <a href="blog.html" class="text-white hover:text-primary transition font-medium">블로그</a>
+                    <a href="index.html#about" class="text-white hover:text-primary transition font-medium">소개</a>
+                    <a href="consulting.html" class="text-white transition font-medium" style="color: #D5E02B;">상담하기</a>
+                    <a href="index.html#contact" class="text-white hover:text-primary transition font-medium">이벤트</a>
+                </div>
+                <button class="md:hidden" id="mobile-menu-btn">
+                    <i class="fas fa-bars text-2xl text-white"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="hidden md:hidden border-t border-white/10" id="mobile-menu" style="background-color: rgba(10, 10, 10, 0.98); backdrop-filter: blur(10px);">
+            <div class="container mx-auto px-6 py-4 space-y-3">
+                <a href="index.html#portfolio" class="block text-white hover:text-primary transition">포트폴리오</a>
+                <a href="blog.html" class="block text-white hover:text-primary transition">블로그</a>
+                <a href="index.html#about" class="block text-white hover:text-primary transition">소개</a>
+                <a href="consulting.html" class="block text-primary transition">상담하기</a>
+                <a href="index.html#contact" class="block text-white hover:text-primary transition">이벤트</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 md:pt-40 md:pb-32" style="background: #000000;">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-4xl mx-auto mb-20">
+                <h1 class="text-5xl md:text-7xl font-black text-white mb-6" style="font-family: 'Pretendard', sans-serif;">
+                    AI 마케팅 컨설팅
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-300 mb-8 leading-relaxed">
+                    결국 우리 고객은 사람입니다.<br>
+                    전환을 일으키기 위해서는 사람이 설득되어야 하기에,<br class="hidden md:block">
+                    인지심리학과 행동경제학을 활용하여 실제 구매 행동이 일어나는 구조를 설계합니다.
+                </p>
+                <div class="w-24 h-1 mx-auto" style="background: #D5E02B;"></div>
+            </div>
+            
+            <!-- Packages -->
+            <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8 mb-20">
+                
+                <!-- Package 1: 사전 논의 (100원) -->
+                <div class="package-card p-8 rounded-2xl border-2 border-gray-800" style="background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);">
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-black text-white mb-2">사전 논의</h3>
+                        <p class="text-gray-400 text-sm">프로젝트 적합성 확인</p>
+                    </div>
+                    <div class="mb-6">
+                        <div class="text-5xl font-black mb-2" style="color: #D5E02B;">
+                            100<span class="text-2xl">원</span>
+                        </div>
+                        <p class="text-gray-500 text-sm">15~20분 온라인 미팅</p>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check text-xl mt-1" style="color: #D5E02B;"></i>
+                            <span class="text-gray-300">현재 상황 간단 파악</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check text-xl mt-1" style="color: #D5E02B;"></i>
+                            <span class="text-gray-300">서비스 적합성 검토</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check text-xl mt-1" style="color: #D5E02B;"></i>
+                            <span class="text-gray-300">진행 방향 안내</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check text-xl mt-1" style="color: #D5E02B;"></i>
+                            <span class="text-gray-300">15~20분 화상 미팅</span>
+                        </li>
+                    </ul>
+                    <button onclick="requestPayment('free')" class="w-full py-4 rounded-full border-2 text-white font-bold text-lg transition-all" style="border-color: #D5E02B; color: #D5E02B;" onmouseover="this.style.background='#D5E02B'; this.style.color='#000'" onmouseout="this.style.background='transparent'; this.style.color='#D5E02B'">
+                        100원 결제 후 신청
+                    </button>
+                </div>
+                
+                <!-- Package 2: 30분 상담 (Featured) -->
+                <div class="package-card featured p-8 rounded-2xl border-2" style="background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%); border-color: #D5E02B;">
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-black text-white mb-2">집중 상담 30분</h3>
+                        <p class="text-gray-400 text-sm">핵심 이슈 분석 및 해결책 제시</p>
+                    </div>
+                    <div class="mb-6">
+                        <div class="text-5xl font-black mb-2" style="color: #D5E02B;">
+                            30<span class="text-2xl">만원</span>
+                        </div>
+                        <p class="text-gray-500 text-sm">VAT 포함</p>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check text-xl mt-1" style="color: #D5E02B;"></i>
+                            <span class="text-gray-300">현황 진단 및 문제점 파악</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check text-xl mt-1" style="color: #D5E02B;"></i>
+                            <span class="text-gray-300">핵심 개선 방향 제시</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check text-xl mt-1" style="color: #D5E02B;"></i>
+                            <span class="text-gray-300">실행 가능한 액션 아이템</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check text-xl mt-1" style="color: #D5E02B;"></i>
+                            <span class="text-gray-300">30분 집중 화상 미팅</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check text-xl mt-1" style="color: #D5E02B;"></i>
+                            <span class="text-gray-300">미팅 후 요약 문서 제공</span>
+                        </li>
+                    </ul>
+                    <button onclick="requestPayment('30min')" class="w-full py-4 rounded-full font-bold text-lg transition-all" style="background: #D5E02B; color: #000; border: 2px solid #D5E02B;" onmouseover="this.style.background='#fff'" onmouseout="this.style.background='#D5E02B'">
+                        결제 후 상담 신청
+                    </button>
+                </div>
+                
+                <!-- Package 3: 60분 상담 -->
+                <div class="package-card p-8 rounded-2xl border-2 border-gray-800" style="background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);">
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-black text-white mb-2">심층 상담 60분</h3>
+                        <p class="text-gray-400 text-sm">전략 수립 및 실행 가이드</p>
+                    </div>
+                    <div class="mb-6">
+                        <div class="text-5xl font-black text-white mb-2">
+                            50<span class="text-2xl">만원</span>
+                        </div>
+                        <p class="text-gray-500 text-sm">VAT 포함</p>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check text-xl mt-1" style="color: #D5E02B;"></i>
+                            <span class="text-gray-300">30분 상담 내용 포함</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check text-xl mt-1" style="color: #D5E02B;"></i>
+                            <span class="text-gray-300">전환 구조 설계 방향</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check text-xl mt-1" style="color: #D5E02B;"></i>
+                            <span class="text-gray-300">AI 워크플로우 구축 가이드</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check text-xl mt-1" style="color: #D5E02B;"></i>
+                            <span class="text-gray-300">60분 심층 화상 미팅</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check text-xl mt-1" style="color: #D5E02B;"></i>
+                            <span class="text-gray-300">상세 분석 리포트 제공</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fas fa-check text-xl mt-1" style="color: #D5E02B;"></i>
+                            <span class="text-gray-300">2주 이메일 후속 지원</span>
+                        </li>
+                    </ul>
+                    <button onclick="requestPayment('60min')" class="w-full py-4 rounded-full border-2 border-white text-white font-bold text-lg transition-all hover:bg-white hover:text-black">
+                        결제 후 상담 신청
+                    </button>
+                </div>
+                
+            </div>
+            
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/10" style="background: #000000;">
+        <div class="container mx-auto px-6">
+            <div class="text-center">
+                <img src="assets/logo-new.png" alt="SELFISH AI LAB" class="h-10 w-auto mx-auto mb-6" style="mix-blend-mode: screen;">
+                <p class="text-gray-500 text-sm mb-4">AI로 전환을 만드는 마케팅 구조</p>
+                <p class="text-gray-600 text-xs">© 2025 SELFISH AI LAB. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Payment Info Modal -->
+    <div id="paymentInfoModal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-6">
+        <div class="bg-black border-2 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto" style="border-color: #D5E02B;">
+            <div class="p-8">
+                <!-- Header -->
+                <div class="mb-6">
+                    <h3 class="text-3xl font-black text-white mb-2">상담 신청 정보</h3>
+                    <p class="text-gray-400">결제 전에 정보를 입력해주세요</p>
+                </div>
+                
+                <!-- Form -->
+                <form id="paymentInfoForm" class="space-y-6">
+                    <input type="hidden" id="selectedPackage" name="package">
+                    
+                    <div>
+                        <label class="block text-white font-bold mb-2">성함 *</label>
+                        <input type="text" name="name" required class="w-full px-4 py-3 rounded-lg border-2 border-gray-700 bg-gray-900 text-white focus:border-primary focus:outline-none" placeholder="홍길동">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-white font-bold mb-2">연락처 *</label>
+                        <input type="tel" name="phone" required class="w-full px-4 py-3 rounded-lg border-2 border-gray-700 bg-gray-900 text-white focus:border-primary focus:outline-none" placeholder="010-1234-5678">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-white font-bold mb-2">이메일</label>
+                        <input type="email" name="email" class="w-full px-4 py-3 rounded-lg border-2 border-gray-700 bg-gray-900 text-white focus:border-primary focus:outline-none" placeholder="email@example.com">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-white font-bold mb-2">상담 희망 내용 *</label>
+                        <textarea name="message" required rows="4" class="w-full px-4 py-3 rounded-lg border-2 border-gray-700 bg-gray-900 text-white focus:border-primary focus:outline-none" placeholder="어떤 내용으로 상담을 원하시나요?"></textarea>
+                    </div>
+                    
+                    <!-- Package Info Display -->
+                    <div class="p-4 rounded-lg" style="background: rgba(213, 224, 43, 0.1); border: 1px solid rgba(213, 224, 43, 0.3);">
+                        <p class="text-sm text-gray-300">
+                            <i class="fas fa-info-circle mr-2" style="color: #D5E02B;"></i>
+                            선택한 패키지: <span id="packageDisplay" class="font-bold text-white"></span>
+                        </p>
+                    </div>
+                    
+                    <!-- Buttons -->
+                    <div class="flex gap-4">
+                        <button type="button" onclick="closePaymentInfoModal()" class="flex-1 py-4 rounded-full border-2 border-gray-600 text-white font-bold text-lg transition-all hover:bg-gray-800">
+                            취소
+                        </button>
+                        <button type="submit" class="flex-1 py-4 rounded-full font-bold text-lg transition-all" style="background: #D5E02B; color: #000;">
+                            결제하기
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // ========================================
+        // Toss Payments Configuration
+        // ========================================
+        
+        // 실제 운영 클라이언트 키
+        const clientKey = 'live_ck_7DLJOpm5Qrlq5RQyqYo8PNdxbWnY';
+        const tossPayments = TossPayments(clientKey);
+        
+        // Package configurations
+        const packages = {
+            'free': {
+                name: 'SELFISH AI LAB - 사전 논의',
+                amount: 100,
+                description: '프로젝트 적합성 확인'
+            },
+            '30min': {
+                name: 'SELFISH AI LAB - 집중 상담 30분',
+                amount: 300000,
+                description: '핵심 이슈 분석 및 해결책 제시'
+            },
+            '60min': {
+                name: 'SELFISH AI LAB - 심층 상담 60분',
+                amount: 500000,
+                description: '전략 수립 및 실행 가이드'
+            }
+        };
+        
+        // ========================================
+        // Payment Request Function
+        // ========================================
+        
+        // Store customer info temporarily
+        let customerInfo = {};
+        
+        // Open payment info modal
+        function openPaymentInfoModal(packageType) {
+            const pkg = packages[packageType];
+            
+            if (!pkg) {
+                alert('잘못된 패키지 선택입니다.');
+                return;
+            }
+            
+            // Set package info
+            document.getElementById('selectedPackage').value = packageType;
+            document.getElementById('packageDisplay').textContent = pkg.name + ' - ' + pkg.amount.toLocaleString() + '원';
+            
+            // Show modal
+            const modal = document.getElementById('paymentInfoModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        
+        // Close payment info modal
+        function closePaymentInfoModal() {
+            const modal = document.getElementById('paymentInfoModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            
+            // Reset form
+            document.getElementById('paymentInfoForm').reset();
+        }
+        
+        // Handle payment info form submission
+        document.getElementById('paymentInfoForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const packageType = formData.get('package');
+            
+            // Store customer info
+            customerInfo = {
+                name: formData.get('name'),
+                phone: formData.get('phone'),
+                email: formData.get('email'),
+                message: formData.get('message'),
+                packageType: packageType,
+                created_at: Date.now()
+            };
+            
+            // Close modal
+            closePaymentInfoModal();
+            
+            // Proceed with payment
+            await processPayment(packageType);
+        });
+        
+        async function processPayment(packageType) {
+            const pkg = packages[packageType];
+            
+            if (!pkg) {
+                alert('잘못된 패키지 선택입니다.');
+                return;
+            }
+            
+            // 주문 ID 생성 (고유값)
+            const orderId = 'ORDER_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+            
+            // Save consultation request before payment
+            const consultingData = {
+                id: 'consulting_' + Date.now(),
+                orderId: orderId,
+                name: customerInfo.name,
+                phone: customerInfo.phone,
+                email: customerInfo.email || '-',
+                package: pkg.name,
+                packageType: packageType,
+                amount: pkg.amount,
+                message: customerInfo.message,
+                created_at: Date.now(),
+                status: '결제대기',
+                payment_status: '결제대기'
+            };
+            
+            // Save to localStorage
+            const consultings = JSON.parse(localStorage.getItem('selfishailab_consultings') || '[]');
+            consultings.push(consultingData);
+            localStorage.setItem('selfishailab_consultings', JSON.stringify(consultings));
+            
+            try {
+                // 토스페이먼츠 결제창 호출
+                await tossPayments.requestPayment('카드', {
+                    amount: pkg.amount,
+                    orderId: orderId,
+                    orderName: pkg.name,
+                    customerName: customerInfo.name,
+                    customerMobilePhone: customerInfo.phone,
+                    successUrl: window.location.origin + '/payment-success.html?package=' + packageType,
+                    failUrl: window.location.origin + '/payment-fail.html',
+                    metadata: {
+                        packageType: packageType,
+                        description: pkg.description,
+                        customerEmail: customerInfo.email || '',
+                        customerMessage: customerInfo.message
+                    }
+                });
+            } catch (error) {
+                // 결제 실패 또는 취소
+                if (error.code === 'USER_CANCEL') {
+                    alert('결제가 취소되었습니다.');
+                } else {
+                    console.error('결제 오류:', error);
+                    alert('결제 중 오류가 발생했습니다. 다시 시도해주세요.');
+                }
+                
+                // Update status to failed
+                consultingData.status = '결제취소';
+                consultingData.payment_status = '결제취소';
+                localStorage.setItem('selfishailab_consultings', JSON.stringify(consultings));
+            }
+        }
+        
+        async function requestPayment(packageType) {
+            // Open info modal instead of direct payment
+            openPaymentInfoModal(packageType);
+        }
+        
+        // ========================================
+        // Mobile Menu Toggle
+        // ========================================
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+    </script>
+    
+</body>
+</html>
