@@ -10,7 +10,7 @@ compatibility_date = "2024-01-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "selfishailab-db"
-database_id = "YOUR_DATABASE_ID"  # ⚠️ Replace this after creating D1 database
+database_id = "7f69fd42-de79-4d10-9dc6-16dd4f68f74d"
 
 # Note: For Cloudflare Pages, this configuration is managed in the dashboard
 # You don't need to deploy with Wrangler, just set the D1 binding in Pages settings
